@@ -1,0 +1,105 @@
+/* ==========================================
+   入场动画（entrance screen）
+   - 极简：站名淡入 + 细线扫过 + 淡出
+   - 只用 transform / opacity，走 GPU 合成层
+   - 每次会话只播放一次（配合 entrance.js）
+   ========================================== */
+
+#entrance-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #f7f9fe;
+  opacity: 1;
+  transition: opacity .6s ease;
+}
+
+/* 粒子画布铺满入场屏，位于文字下方 */
+#entrance-particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* 已看过的会话直接不渲染（entrance.js 在 head 里加此类） */
+html.entrance-skip #entrance-screen { display: none; }
+
+/* 播放完毕：淡出后移除 */
+#entrance-screen.entrance-done {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#entrance-screen .entrance-title {
+  font-family: 'Titillium Web', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: .35em;
+  text-indent: .35em; /* 抵消末字符间距，视觉居中 */
+  color: #1f2d3d;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: entrance-fade-up .6s ease .1s forwards;
+  white-space: nowrap;
+}
+
+#entrance-screen .entrance-sub {
+  margin-top: 10px;
+  font-size: 13px;
+  letter-spacing: .25em;
+  text-indent: .25em;
+  color: #99a2aa;
+  opacity: 0;
+  transform: translateY(8px);
+  animation: entrance-fade-up .6s ease .25s forwards;
+  white-space: nowrap;
+}
+
+/* 细线扫过 */
+#entrance-screen .entrance-line {
+  margin-top: 22px;
+  width: 120px;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(31, 45, 61, .08);
+  overflow: hidden;
+}
+
+#entrance-screen .entrance-line::after {
+  content: '';
+  display: block;
+  width: 40%;
+  height: 100%;
+  border-radius: 2px;
+  background: #495057;
+  transform: translateX(-100%);
+  animation: entrance-sweep 1s ease-in-out .2s infinite;
+}
+
+@keyframes entrance-fade-up {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes entrance-sweep {
+  0%   { transform: translateX(-100%); }
+  60%, 100% { transform: translateX(300%); }
+}
+
+/* 深色模式适配（博客跟随主题切换） */
+html[data-theme='dark'] #entrance-screen {
+  background: #18171d;
+}
+html[data-theme='dark'] #entrance-screen .entrance-title { color: #e3e5e8; }
+html[data-theme='dark'] #entrance-screen .entrance-line { background: rgba(255,255,255,.1); }
+html[data-theme='dark'] #entrance-screen .entrance-line::after { background: #b8bcc2; }
+
+/* 尊重系统的"减弱动态效果"偏好：直接跳过 */
+@media (prefers-reduced-motion: reduce) {
+  #entrance-screen { display: none; }
+}
