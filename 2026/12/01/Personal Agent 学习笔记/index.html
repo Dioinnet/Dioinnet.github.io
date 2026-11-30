@@ -1,0 +1,373 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Personal Agent 学习笔记：1000 行 Python 造一个会自我总结的最小智能体 | DIOINNET'S WORLD</title><meta name="author" content="Dioinnet"><meta name="copyright" content="Dioinnet"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="Personal Agent 学习笔记 整理日期：2026-12-01项目仓库（GitHub 私有库）：https:&#x2F;&#x2F;github.com&#x2F;Dioinnet&#x2F;personal-agent-kernel笔记里的文件位置都以这个仓库为准，比如「agent&#x2F;core.py」就是指仓库里的 agent&#x2F;core.py。   一、这个项目到底是什么一个跑在我自己电脑上的最小个人智能体（">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Personal Agent 学习笔记：1000 行 Python 造一个会自我总结的最小智能体">
+<meta property="og:url" content="https://dioinnet.github.io/2026/12/01/Personal%20Agent%20%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/index.html">
+<meta property="og:site_name" content="DIOINNET&#39;S WORLD">
+<meta property="og:description" content="Personal Agent 学习笔记 整理日期：2026-12-01项目仓库（GitHub 私有库）：https:&#x2F;&#x2F;github.com&#x2F;Dioinnet&#x2F;personal-agent-kernel笔记里的文件位置都以这个仓库为准，比如「agent&#x2F;core.py」就是指仓库里的 agent&#x2F;core.py。   一、这个项目到底是什么一个跑在我自己电脑上的最小个人智能体（">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://dioinnet.github.io/img/liang2.png">
+<meta property="article:published_time" content="2026-11-30T16:50:00.000Z">
+<meta property="article:modified_time" content="2026-11-30T16:46:32.136Z">
+<meta property="article:author" content="Dioinnet">
+<meta property="article:tag" content="学习笔记">
+<meta property="article:tag" content="Agent">
+<meta property="article:tag" content="Python">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://dioinnet.github.io/img/liang2.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Personal Agent 学习笔记：1000 行 Python 造一个会自我总结的最小智能体",
+  "url": "https://dioinnet.github.io/2026/12/01/Personal%20Agent%20%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/",
+  "image": "https://dioinnet.github.io/img/liang2.png",
+  "datePublished": "2026-11-30T16:50:00.000Z",
+  "dateModified": "2026-11-30T16:46:32.136Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Dioinnet",
+      "url": "https://dioinnet.github.io/"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.ico"><link rel="canonical" href="https://dioinnet.github.io/2026/12/01/Personal%20Agent%20%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="/lib/fontawesome/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.json","preload":true,"top_n_per_article":1,"unescape":false,"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: '/lib/infinitegrid/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'Personal Agent 学习笔记：1000 行 Python 造一个会自我总结的最小智能体',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/css/custom.css"><meta name="generator" content="Hexo 7.3.0"></head><body class="post"><div id="web_bg" style="background-image: url(/img/yuki-bg.jpg);"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/butterfly-icon.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">20</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">18</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">7</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fa fa-graduation-cap"></i><span> 博文</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/categories/"><i class="fa-fw fa fa-archive"></i><span> 分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fa fa-tags"></i><span> 标签</span></a></li><li><a class="site-page child" href="/archives/"><i class="fa-fw fa fa-folder-open"></i><span> 归档</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fa fa-link"></i><span> 友链</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(/img/liang2.png);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">DIOINNET'S WORLD</span></a><a class="nav-page-title" href="/"><span class="site-name">Personal Agent 学习笔记：1000 行 Python 造一个会自我总结的最小智能体</span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><span class="site-page" id="lang-toggle" title="中/EN 切换" tabindex="0" role="button">EN</span><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fa fa-graduation-cap"></i><span> 博文</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/categories/"><i class="fa-fw fa fa-archive"></i><span> 分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fa fa-tags"></i><span> 标签</span></a></li><li><a class="site-page child" href="/archives/"><i class="fa-fw fa fa-folder-open"></i><span> 归档</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fa fa-link"></i><span> 友链</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">Personal Agent 学习笔记：1000 行 Python 造一个会自我总结的最小智能体</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-11-30T16:50:00.000Z" title="发表于 2026-12-01 00:50:00">2026-12-01</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-11-30T16:46:32.136Z" title="更新于 2026-12-01 00:46:32">2026-12-01</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/">学习笔记</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><h1 id="Personal-Agent-学习笔记"><a href="#Personal-Agent-学习笔记" class="headerlink" title="Personal Agent 学习笔记"></a>Personal Agent 学习笔记</h1><blockquote>
+<p>整理日期：2026-12-01<br>项目仓库（GitHub 私有库）：<a target="_blank" rel="noopener" href="https://github.com/Dioinnet/personal-agent-kernel">https://github.com/Dioinnet/personal-agent-kernel</a><br>笔记里的文件位置都以这个仓库为准，比如「agent&#x2F;core.py」就是指仓库里的 agent&#x2F;core.py。</p>
+</blockquote>
+<hr>
+<h2 id="一、这个项目到底是什么"><a href="#一、这个项目到底是什么" class="headerlink" title="一、这个项目到底是什么"></a>一、这个项目到底是什么</h2><p>一个跑在我自己电脑上的<strong>最小个人智能体（Personal Agent）</strong>：我在命令行窗口里跟它聊天，它能自己读写文件、执行命令、上网抓数据，而且——最特别的地方——它会<strong>在干活的过程中自己总结经验</strong>，把经验写成一张张「技能卡片」存起来，下次干活先翻卡片再动手。</p>
+<p>全部代码大约 1000 行 Python，只用标准库（Python 自带的功能，不装任何第三方包），接的是我自己的 Qwen（通义千问）API。</p>
+<p>它由这几部分组成（括号里是通俗解释）：</p>
+<table>
+<thead>
+<tr>
+<th>位置</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>main.py</code></td>
+<td>启动入口（我 <code>python main.py</code> 跑的就是它）：负责显示对话、弹批准窗口、断点恢复</td>
+</tr>
+<tr>
+<td><code>agent/core.py</code></td>
+<td>主循环（Agent 的”大脑回路”）：思考→调工具→看结果→再思考，还负责触发复盘员和断点存档</td>
+</tr>
+<tr>
+<td><code>agent/llm.py</code></td>
+<td>模型客户端：把对话发给 Qwen API，拿回回答（API＝应用程序接口，就是模型厂商开的”网络窗口”，程序通过它调用模型）</td>
+</tr>
+<tr>
+<td><code>agent/config.py</code></td>
+<td>配置读取：开机时读 <code>.env</code> 文件里的密钥和接口地址</td>
+</tr>
+<tr>
+<td><code>agent/tools.py</code></td>
+<td>工具层：读文件&#x2F;写文件&#x2F;列目录&#x2F;执行命令&#x2F;加载技能&#x2F;提交技能草稿，外加安全防护</td>
+</tr>
+<tr>
+<td><code>agent/skills.py</code></td>
+<td>技能库管理：技能卡片的保存、目录生成、按需加载</td>
+</tr>
+<tr>
+<td><code>agent/trajectory.py</code></td>
+<td>轨迹记录仪：把每一步对话、每次工具调用逐行写进 JSONL 文件（JSONL＝每行一条 JSON 记录的日志格式）</td>
+</tr>
+<tr>
+<td><code>agent/reviewer.py</code></td>
+<td>复盘员：一个独立的小 Agent，只读轨迹、不干活，专门判断”这次经验值不值得存成技能”</td>
+</tr>
+<tr>
+<td><code>skills/</code></td>
+<td>技能卡片仓库（已有 5 张，全是 Agent 自己复盘出来的实战经验）</td>
+</tr>
+<tr>
+<td><code>memory/MEMORY.md</code></td>
+<td>热记忆：永远放在 Agent 眼前的”便签墙”（环境事实、用户偏好、项目状态）</td>
+</tr>
+<tr>
+<td><code>selftest.py</code></td>
+<td>离线自测：不用 API 就能验证 22 个功能点</td>
+</tr>
+<tr>
+<td><code>analyze.py</code></td>
+<td>体检报告：分析轨迹，回答”技能有没有被复用、批准门烦不烦”等问题</td>
+</tr>
+<tr>
+<td><code>scheduler.py</code> + <code>jobs.json</code></td>
+<td>定时任务：每小时自动盯 Hacker News 首页变化，有大事就写进收件箱</td>
+</tr>
+<tr>
+<td><code>reports/weekly/</code></td>
+<td>成果区：Agent 产出的 7 期 AI 国际周报（W42~W48）</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="二、一轮对话的完整旅程（-env-是怎么起作用的）"><a href="#二、一轮对话的完整旅程（-env-是怎么起作用的）" class="headerlink" title="二、一轮对话的完整旅程（.env 是怎么起作用的）"></a>二、一轮对话的完整旅程（<code>.env</code> 是怎么起作用的）</h2><p>以我在窗口输入「你: 你好」为例，背后发生的事：</p>
+<ol>
+<li><strong>启动时，<code>agent/config.py</code> 先找 <code>.env</code> 文件</strong>。<code>.env</code> 是项目根目录的一个纯文本文件，里面写着三行：接口地址 <code>LLM_BASE_URL</code>、密钥 <code>LLM_API_KEY</code>、模型名 <code>LLM_MODEL</code>。config.py 逐行读它，把值塞进程序的环境变量（环境变量＝操作系统级别的”全局设置便签”，程序启动后随时可查）。<code>.env</code> 里存的是机密，<strong>所以它被放进 <code>.gitignore</code>，绝不传上 GitHub</strong>。</li>
+<li><strong><code>main.py</code> 创建 Agent（core.py 里的 <code>Agent</code> 类）</strong>。创建时它拼好系统提示词（system prompt＝每次对话最先发给模型的”出厂设定+工作手册”，用户看不见），内容包括：MEMORY.md 热记忆全文 + 技能目录 + 行为准则。</li>
+<li><strong>我的输入被追加到消息列表 <code>messages</code></strong>，然后 <code>agent/llm.py</code> 的 <code>chat()</code> 把整个 messages 用 HTTP 请求（网络请求）POST 到 Qwen 的接口地址，带着 <code>Authorization: Bearer &lt;密钥&gt;</code> 的请求头（相当于出示门禁卡）。</li>
+<li><strong>模型返回一个消息对象 <code>msg</code></strong>。两种可能：<ul>
+<li><code>msg</code> 里没有 <code>tool_calls</code>（工具调用）：说明模型想直接说话 → 这句话就是最终回复，打印「Agent: …」，存档，这一轮结束。</li>
+<li><code>msg</code> 里有 <code>tool_calls</code>：说明模型想先干活 → core.py 逐个执行这些调用（比如 write_file），把结果再喂回给模型，模型看完结果继续想，直到不再需要工具为止。</li>
+</ul>
+</li>
+<li><strong>每一步都被 trajectory.py 记进轨迹</strong>（轨迹＝自我进化的燃料：复盘员后面就靠读它来找经验）。</li>
+<li><strong>攒够 10 个工具步且期间没新技能入库，就触发复盘员</strong>（见第三节）。</li>
+</ol>
+<p>窗口里的「你:」「Agent:」就是第 3、4 步的表面现象；<code>try:</code> 是 Python 的”试试看，出错就走 except 分支”的写法，main.py 用它保证模型报错（比如密钥错了）不会让整个程序崩溃，而是打印「Agent 出错: …」后继续下一轮。</p>
+<hr>
+<h2 id="三、复盘员：最容易误解的部分"><a href="#三、复盘员：最容易误解的部分" class="headerlink" title="三、复盘员：最容易误解的部分"></a>三、复盘员：最容易误解的部分</h2><p><strong>它本质也是一个接入我 Qwen API 的模型调用，但它和我的对话是两条独立的分支。</strong></p>
+<ul>
+<li>它<strong>没有</strong> <code>user_text</code>（用户输入）这个通道：我平常说的话一个字都不会进它的上下文（上下文＝模型一次请求能看到的全部文字）。</li>
+<li>它的输入只有一个：<code>reviewer.py</code> 里预先写好的复盘提示词 + <code>trajectory.py</code> 提供的最近 40 条轨迹。也就是说<strong>它只读记录仪，不受我对话影响</strong>。</li>
+<li>它看完轨迹后输出一个 JSON（一种结构化的数据格式，长得像 <code>&#123;&quot;worth_saving&quot;: true, ...&#125;</code>）——为什么强制 JSON？因为要的是<strong>判断结论</strong>，不是闲聊；多余文字会让程序解析困难，也可能让复盘员”越位”去执行任务，而它的本职只是复盘。</li>
+<li>core.py 拿到 JSON 后，如果结论是”值得固化”，就<strong>向我发起人工审核</strong>（在窗口打印技能草稿，问「批准？[y&#x2F;N]」）。我批准了才写入 skills&#x2F;，拒绝就不入库。</li>
+<li><strong>为什么复盘时我输入不了「你:」？</strong> 因为复盘发生在 <code>agent.chat()</code> 这一次函数调用<strong>内部</strong>：主循环还在执行”回复上一条消息”这件事，窗口的 <code>input(&quot;你: &quot;)</code>（等待我输入的代码）还没轮到执行。这是<strong>进程被占用</strong>（程序正在忙着干活，轮不到问我），不是”复盘员把消息插进了我的对话”——复盘员的输出只进了轨迹和窗口提示，从没进入我这条对话分支的 messages。</li>
+<li>另外一个小细节：复盘提示词里要求技能正文”分步骤、可直接照做”，因为<strong>括号里的注释和装饰性文字不是文章主干</strong>，如果混进去会让技能冗杂失真。</li>
+</ul>
+<hr>
+<h2 id="四、我的改动历程（这个项目是怎么被一点点调教成现在这样的）"><a href="#四、我的改动历程（这个项目是怎么被一点点调教成现在这样的）" class="headerlink" title="四、我的改动历程（这个项目是怎么被一点点调教成现在这样的）"></a>四、我的改动历程（这个项目是怎么被一点点调教成现在这样的）</h2><p>这些改动几乎都由我的真实使用痛点驱动，按时间顺序排列。</p>
+<h3 id="1-接入-Qwen-Token-Plan（排掉-401-大坑）"><a href="#1-接入-Qwen-Token-Plan（排掉-401-大坑）" class="headerlink" title="1. 接入 Qwen Token Plan（排掉 401 大坑）"></a>1. 接入 Qwen Token Plan（排掉 401 大坑）</h3><p>一开始我把普通百炼（阿里云模型服务平台）的密钥填进去，结果报 <code>401 invalid_api_key</code>（密钥无效）。后来弄明白：<strong>Qwen Token Plan 是阿里云的订阅套餐，用的是专属接口地址和专属密钥（<code>sk-sp-</code> 开头），要在”我的订阅”页面拿</strong>，普通百炼密钥接口不一样，所以被拒之门外。<code>.env</code> 最终是：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">LLM_BASE_URL=https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1</span><br><span class="line">LLM_API_KEY=sk-sp-xxxxxxxx   <span class="comment"># 在「我的订阅」页生成</span></span><br><span class="line">LLM_MODEL=qwen4-max          <span class="comment"># 模型名打错会报&quot;模型不存在&quot;</span></span><br></pre></td></tr></table></figure>
+
+<p>compatible-mode（兼容模式）意思是：阿里云把 OpenAI 的 API 格式原样搬了过来，所以 llm.py 里写的 OpenAI 格式代码一行都不用改。</p>
+<h3 id="2-给命令批准窗口加”人话解释”"><a href="#2-给命令批准窗口加”人话解释”" class="headerlink" title="2. 给命令批准窗口加”人话解释”"></a>2. 给命令批准窗口加”人话解释”</h3><p>痛点：Agent 每次执行命令前问我 y&#x2F;N，可<strong>我看不懂那串命令到底要干嘛</strong>，根本不敢按 y。</p>
+<p>改法：给 shell 工具加了一个<strong>必填参数 <code>reason</code></strong>（参数＝调用工具时附带的说明字段），模型调用时必须用通俗中文解释”要做什么、为什么做”。批准弹窗变成这样（agent&#x2F;tools.py）：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">prompt = (</span><br><span class="line">    <span class="string">f&quot;Agent 想执行一条命令\n&quot;</span></span><br><span class="line">    <span class="string">f&quot;━━━━━━━━━━━━━━━━━━━━\n&quot;</span></span><br><span class="line">    <span class="string">f&quot;📌 它要干嘛：<span class="subst">&#123;reason_text&#125;</span>\n&quot;</span>   <span class="comment"># 模型必须写的人话解释</span></span><br><span class="line">    <span class="string">f&quot;💻 实际命令：<span class="subst">&#123;command&#125;</span>\n&quot;</span></span><br><span class="line">    <span class="string">f&quot;允许？&quot;</span></span><br><span class="line">)</span><br></pre></td></tr></table></figure>
+
+<p>📌 是目的、💻 是原命令，两样都摆在我面前再决定。</p>
+<h3 id="3-给-write-file（写文件）加同样的解释"><a href="#3-给-write-file（写文件）加同样的解释" class="headerlink" title="3. 给 write_file（写文件）加同样的解释"></a>3. 给 write_file（写文件）加同样的解释</h3><p>写文件虽然不弹批准窗，但以前<strong>它默默写了什么我完全不知道</strong>。改法：write_file 也加必填 <code>reason</code>，并且 core.py 的事件展示统一改成「有 reason 显示 reason，没有就只列参数名」（agent&#x2F;core.py）：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 工具展示：有 reason 就显示人话解释，否则只列参数名</span></span><br><span class="line">label = args.get(<span class="string">&quot;reason&quot;</span>) <span class="keyword">or</span> <span class="string">&quot;, &quot;</span>.join(args.keys())</span><br><span class="line"><span class="variable language_">self</span>.on_event(<span class="string">&quot;tool&quot;</span>, <span class="string">f&quot;<span class="subst">&#123;name&#125;</span>: <span class="subst">&#123;label&#125;</span>&quot;</span>)</span><br></pre></td></tr></table></figure>
+
+<p>现在窗口里每个工具动作后面都跟着一句人话，比如「write_file: 保存本周周报第 4 章到 reports&#x2F;…」。</p>
+<h3 id="4-技能去重修复"><a href="#4-技能去重修复" class="headerlink" title="4. 技能去重修复"></a>4. 技能去重修复</h3><p>痛点：复盘员刚把技能 A 存进库，主 Agent 没意识到，过几轮又提交一个几乎一样的技能 A，批准窗口反复轰炸。</p>
+<p>改法（agent&#x2F;tools.py 的 <code>draft_skill</code>）：提交前先用 difflib（Python 自带的文本相似度计算库）比对新旧正文，<strong>相似度 ≥ 0.9 就直接跳过、不打扰我</strong>；有实质差异才弹窗，并且明确标注这是【更新】已有技能。复盘员通道（core.py 的 <code>_review</code>）也对称加了【更新】标注，两边待遇一致：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">ratio = difflib.SequenceMatcher(<span class="literal">None</span>, norm(existing), norm(body)).ratio()</span><br><span class="line"><span class="keyword">if</span> ratio &gt;= <span class="number">0.9</span>:</span><br><span class="line">    <span class="keyword">return</span> <span class="string">f&quot;技能 <span class="subst">&#123;safe&#125;</span> 已存在且内容基本相同（相似度 <span class="subst">&#123;ratio:<span class="number">.0</span>%&#125;</span>），已跳过重复入库。&quot;</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="5-P0：命令白名单-防绕过（自测抓出的真实漏洞）"><a href="#5-P0：命令白名单-防绕过（自测抓出的真实漏洞）" class="headerlink" title="5. P0：命令白名单 + 防绕过（自测抓出的真实漏洞）"></a>5. P0：命令白名单 + 防绕过（自测抓出的真实漏洞）</h3><p>痛点：每条命令都弹窗太烦，但全放开又危险。</p>
+<p>改法：新建 <code>command_whitelist.txt</code>，以白名单前缀（如 <code>python tools/</code>、<code>echo</code>）开头的命令免审批直接跑。<strong>但自测时抓到一个漏洞</strong>：如果命令是 <code>python tools/x.py &amp;&amp; del /q *</code>，前缀匹配成功就会被放行，后面的删除命令就被”搭顺风车”了。修复：含 <code>&amp; | ; &gt; &lt; $ `` </code> 这些链式符号（能把多条命令串成一条的符号）的命令<strong>一律不走白名单</strong>（agent&#x2F;tools.py）：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">CHAIN_MARKS = (<span class="string">&quot;&amp;&quot;</span>, <span class="string">&quot;|&quot;</span>, <span class="string">&quot;;&quot;</span>, <span class="string">&quot;`&quot;</span>, <span class="string">&quot;$&quot;</span>, <span class="string">&quot;&gt;&quot;</span>, <span class="string">&quot;&lt;&quot;</span>)</span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">_is_whitelisted</span>(<span class="params">command</span>):</span><br><span class="line">    cmd = command.strip()</span><br><span class="line">    <span class="keyword">if</span> <span class="built_in">any</span>(m <span class="keyword">in</span> cmd <span class="keyword">for</span> m <span class="keyword">in</span> CHAIN_MARKS):</span><br><span class="line">        <span class="keyword">return</span> <span class="literal">False</span>                      <span class="comment"># 含链式符号，必须人工审批</span></span><br><span class="line">    <span class="keyword">return</span> <span class="built_in">any</span>(cmd.startswith(p) <span class="keyword">for</span> p <span class="keyword">in</span> _load_whitelist())</span><br></pre></td></tr></table></figure>
+
+<p>配套的两个保镖（我自己的总结）：<code>_safe_path</code>（防止 Agent 乱动项目文件夹以外的文件，比如 C 盘系统目录）、<code>ask_approval</code>（干危险事之前先问我）。</p>
+<h3 id="6-P1：瞬时故障自动重试"><a href="#6-P1：瞬时故障自动重试" class="headerlink" title="6. P1：瞬时故障自动重试"></a>6. P1：瞬时故障自动重试</h3><p>痛点：网络抖动导致的超时（WinError 10060、429 限流）让 Agent 频繁失败，其实重试一次就好。</p>
+<p>改法（agent&#x2F;tools.py）：命令结果里如果命中这些特征，<strong>等 2 秒自动重试一次</strong>，并在结果里标注是重试成功了还是仍失败，Agent 看到标注就知道该不该换方案。</p>
+<h3 id="7-定时任务-收件箱（从”被动问答”到”主动干活”）"><a href="#7-定时任务-收件箱（从”被动问答”到”主动干活”）" class="headerlink" title="7. 定时任务 + 收件箱（从”被动问答”到”主动干活”）"></a>7. 定时任务 + 收件箱（从”被动问答”到”主动干活”）</h3><p><code>scheduler.py</code> 常驻后台，按 <code>jobs.json</code> 里的定义每小时跑一次 <code>tools/hn_frontpage_monitor.py</code>（Agent 自己写的 HN 首页监控脚本）。只有输出命中”有新上榜 &#x2F; 排名变动≥5 位”的正则（正则＝模式匹配规则）时，才写一条通知到 <code>inbox/日期.md</code>（收件箱）。Agent 每次对话开始先看收件箱，有事主动向我汇报——这就是”主动式 Agent”的雏形。</p>
+<h3 id="8-断点存档（再也不怕崩溃丢进度）"><a href="#8-断点存档（再也不怕崩溃丢进度）" class="headerlink" title="8. 断点存档（再也不怕崩溃丢进度）"></a>8. 断点存档（再也不怕崩溃丢进度）</h3><p>改法（agent&#x2F;core.py）：<strong>每完成一轮对话、每拿到一个工具结果，都自动把会话存进 <code>state/session.json</code></strong>。下次启动 main.py 时，如果发现存档就问「从断点恢复上次的对话？[y&#x2F;N]」。三个函数分工：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">_checkpoint</span>(<span class="params">self</span>):      <span class="comment"># 存档：保存消息列表 + 复盘计数</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">peek_checkpoint</span>():      <span class="comment"># 查看：启动时瞄一眼有没有可恢复的存档</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">clear_checkpoint</span>():     <span class="comment"># 清除：我选&quot;不恢复&quot;时删掉存档，免得每次都问</span></span><br></pre></td></tr></table></figure>
+
+<p>有个巧妙设计：<strong>系统提示词不存进存档</strong>，恢复时重新生成——这样技能目录永远是最新的。</p>
+<hr>
+<h2 id="五、我读懂代码后记住的关键概念"><a href="#五、我读懂代码后记住的关键概念" class="headerlink" title="五、我读懂代码后记住的关键概念"></a>五、我读懂代码后记住的关键概念</h2><ul>
+<li><strong>CLI</strong>：命令行界面（Command Line Interface），就是黑窗口里打字交互的程序形态。main.py 就是 CLI 入口，对应的概念是 GUI（图形界面，有按钮鼠标的那种）。</li>
+<li><strong>msg 分叉</strong>：<code>msg</code> 是 llm.py 的 <code>chat()</code> 返回的消息对象。<code>msg</code> 里没有 tool_calls → 回复直接成型并存档结束；有 tool_calls → 进入工具执行循环，结果喂回模型再继续。</li>
+<li><strong>try &#x2F; except</strong>：Python 的”先试试，出事走备用通道”。main.py 用它兜住模型报错，保证一次失败不炸掉整个会话。</li>
+<li><strong>工具循环里 args 的解析</strong>：模型发来的参数是 JSON 字符串，要 <code>json.loads</code> 解析成字典才能用；解析失败就当成空字典，防止一次坏参数炸掉整轮。</li>
+<li><strong>复盘员的 JSON 执念</strong>：只输出 JSON 是怕复盘员”越位”——它是裁判不是运动员。</li>
+<li><strong>括号主干原则</strong>：技能正文只留步骤主干，括号注释会让复盘产物冗杂失真。</li>
+</ul>
+<hr>
+<h2 id="六、课堂问答实录（老师提问-→-我的回答-→-点评与纠错）"><a href="#六、课堂问答实录（老师提问-→-我的回答-→-点评与纠错）" class="headerlink" title="六、课堂问答实录（老师提问 → 我的回答 → 点评与纠错）"></a>六、课堂问答实录（老师提问 → 我的回答 → 点评与纠错）</h2><p>这一阶段我提出”不知道 agent 怎么搭的、出问题无从下手”的焦虑后，老师（Kimi）换成了<strong>提问式教学法</strong>：不直接讲课，而是让我自己读代码、回答它的问题，答完再点评纠错。以下是完整实录。</p>
+<h3 id="第-1-课：main-py-阅读理解"><a href="#第-1-课：main-py-阅读理解" class="headerlink" title="第 1 课：main.py 阅读理解"></a>第 1 课：main.py 阅读理解</h3><p><strong>老师提问</strong>：main.py 是怎么把 agent 里的函数串成对话流程的？</p>
+<p><strong>我的回答</strong>：main.py 调用了 agent 里的函数，main 函数是主要对话流程。首先是人工批准部分（参数允许时调用函数输出 prompt 并询问我），然后是事件展示（按 kind 分类显示），然后是中断恢复，<code>while True</code> 才是对话核心，<code>user_text</code> 是我的输入。老师点评：<strong>框架全对</strong>。</p>
+<p><strong>我的疑问 + 补课</strong>：我坦白忘了 <code>try:</code> 是什么意思。老师补了一课：<code>try / except</code> 是 Python 的”先试试看，出事走备用通道”——main.py 用它兜住模型报错，所以一次失败只打印「Agent 出错: …」而不会炸掉整个会话。</p>
+<h3 id="第-2-课：core-py-主循环"><a href="#第-2-课：core-py-主循环" class="headerlink" title="第 2 课：core.py 主循环"></a>第 2 课：core.py 主循环</h3><p><strong>老师提问</strong>：core.py 的 <code>_loop</code> 是怎么工作的？</p>
+<p><strong>我的回答</strong>：msg 是 llm.py 的 chat() 返回的参数。如果 msg 里没有 tool 调用，回复直接成型并存档结束；如果是 tool 调用就进入 call 循环，解析 args，工具展示附带 reason，结束后存档……（老实说我觉得参数和变量太多太难记）。老师点评：<strong>主干抓得准</strong>——“msg 分叉”正是整个主循环的骨架；并安慰我不用记变量名，记住”分叉→循环→存档”这条主干就够。</p>
+<h3 id="第-3-课：工具循环两问（全对-✅）"><a href="#第-3-课：工具循环两问（全对-✅）" class="headerlink" title="第 3 课：工具循环两问（全对 ✅）"></a>第 3 课：工具循环两问（全对 ✅）</h3><p><strong>老师提问</strong>：①模型一次返回多个 tool_calls 时怎么执行？②循环什么时候算结束？</p>
+<p><strong>我的回答</strong>：①一个接一个执行；②返回答案，即完整工具调用结束、足以形成用户需要的结果时。老师点评：<strong>两题全对</strong>——串行执行（一个结果喂回去再执行下一个），”无 tool_calls 的 assistant 消息”就是终点信号。</p>
+<h3 id="第-4-课：三道安全防线（有纠错-⚠️）"><a href="#第-4-课：三道安全防线（有纠错-⚠️）" class="headerlink" title="第 4 课：三道安全防线（有纠错 ⚠️）"></a>第 4 课：三道安全防线（有纠错 ⚠️）</h3><p><strong>老师提问</strong>：<code>_safe_path</code>、<code>ask_approval</code>、白名单这三道防线各自防什么？</p>
+<p><strong>我的回答</strong>：<code>_safe_path</code> 是防止它乱动我电脑其他文件夹的；<code>ask_approval</code> 是干危险事情之前问我；第三个是 shell 里白名单判断，符合就免于打扰，防止有人钻空子，不符合白名单的不给通过。</p>
+<p><strong>老师纠错</strong>：前两题满分，第三题有一个关键混淆——</p>
+<ul>
+<li><strong>白名单本身不防钻空子</strong>，它的目的只是”减少打扰”（已知无害的命令别每次都弹窗）；</li>
+<li><strong>真正防钻空子的是 CHAIN_MARKS 检查</strong>（含 <code>&amp;&amp; ; | &gt; &lt; $</code> 等链式符号的命令一律不走白名单），因为 <code>python tools/x.py &amp;&amp; del /q *</code> 这种”搭顺风车”命令前缀匹配能骗过白名单；</li>
+<li><code>_load_whitelist</code> 只是”读文件”的工具函数，不是防线。防线的正确表述是：白名单放行简单命令 + 链式符号强制人工审批。</li>
+</ul>
+<h3 id="第-5-课：复盘员两问（有纠错-⚠️）"><a href="#第-5-课：复盘员两问（有纠错-⚠️）" class="headerlink" title="第 5 课：复盘员两问（有纠错 ⚠️）"></a>第 5 课：复盘员两问（有纠错 ⚠️）</h3><p><strong>老师提问</strong>：①复盘员是什么、为什么只输出 JSON？②为什么要求技能正文”分步骤、可直接照做”？</p>
+<p><strong>我的回答</strong>：①复盘员是独立的 agent，预先设好提示词，对主 agent 的运行轨迹复盘，不受用户输入影响（没有 user_text）；只输出 JSON 是符合 skill 要求、不要多余文字，怕复盘员越位——本质是复盘不是执行。②因为括号里面的内容才是文章主干，不然复盘会把装饰混进去造成冗杂失真。</p>
+<p><strong>老师点评与纠错</strong>：①满分（”越位”这个词用得很准）。②<strong>答反了，这是本课唯一真正的错误</strong>：正确理解是——<strong>分步骤的正文才是主干，括号里的注释和装饰性文字不是主干</strong>。提示词要求”分步骤、可直接照做”，正是为了让复盘员只产出步骤主干；如果把”（比如这样）””（注意那个）”这类括号注释也写进去，技能才会冗杂失真。记住一句话：<strong>主干 &#x3D; 步骤，括号 &#x3D; 装饰</strong>。</p>
+<h3 id="第-6-课：CLI-是什么（我主动提问）"><a href="#第-6-课：CLI-是什么（我主动提问）" class="headerlink" title="第 6 课：CLI 是什么（我主动提问）"></a>第 6 课：CLI 是什么（我主动提问）</h3><p><strong>我的提问</strong>：CLI 到底是什么东西？</p>
+<p><strong>老师讲解</strong>：CLI＝命令行界面（Command Line Interface），就是黑窗口里打字交互的形态，main.py 就是 CLI 入口；它的对立面是 GUI（图形用户界面，有按钮、鼠标、窗口的那种）。CLI 的好处是简单、可脚本化；市面上的 Claude Code、Codex CLI 也都是 CLI 形态，所以”我们的 agent 和它们形态一样，只是功能迷你”。</p>
+<h3 id="课代表总结"><a href="#课代表总结" class="headerlink" title="课代表总结"></a>课代表总结</h3><table>
+<thead>
+<tr>
+<th>课题</th>
+<th>我的成绩</th>
+<th>易错点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>main.py 结构</td>
+<td>✅ 全对</td>
+<td>try&#x2F;except 知识点补上</td>
+</tr>
+<tr>
+<td>core.py 主干</td>
+<td>✅ 全对</td>
+<td>别记变量名，记”分叉→循环→存档”</td>
+</tr>
+<tr>
+<td>工具循环两问</td>
+<td>✅ 全对</td>
+<td>—</td>
+</tr>
+<tr>
+<td>三道安全防线</td>
+<td>⚠️ 2&#x2F;3</td>
+<td>防钻空子的是 CHAIN_MARKS，不是白名单</td>
+</tr>
+<tr>
+<td>复盘员</td>
+<td>⚠️ 1.5&#x2F;2</td>
+<td>主干&#x3D;步骤，括号&#x3D;装饰（我答反了）</td>
+</tr>
+<tr>
+<td>CLI</td>
+<td>✅ 主动求知</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h2 id="七、现状快照"><a href="#七、现状快照" class="headerlink" title="七、现状快照"></a>七、现状快照</h2><ul>
+<li>内核代码约 1000 行；<code>python selftest.py</code> 离线自测 22 项全部通过 ✅（自测不用 API，把假模型塞进 llm.chat 跑全链路）。</li>
+<li>技能库 5 张卡：AI 国际周报全流程、按周抓 HN 素材、网页正文抓取回退、已存网页精确引用、HN 首页监控。</li>
+<li>实战成果：<code>reports/weekly/</code> 里 7 期 AI 国际周报（2026-W42 ~ W48），每期逐条附信源、埋跨周伏笔。</li>
+<li>定时任务：HN 首页监控每小时一次，有事写收件箱。</li>
+<li><strong>安全提醒</strong>：<code>.env</code>（含真实密钥）、<code>trajectory/</code>（我的对话记录）、<code>inbox/</code>、<code>tools/data/</code>（4.5MB 抓取缓存）都在 <code>.gitignore</code> 里，<strong>没有也不会上传 GitHub</strong>；仓库只含代码、技能、记忆和报告成品。</li>
+</ul>
+<h2 id="八、下一步想做的"><a href="#八、下一步想做的" class="headerlink" title="八、下一步想做的"></a>八、下一步想做的</h2><ul>
+<li>跑通 W49 周报：检验”技能卡片 → 复用”的复利是否真的成立。</li>
+<li>试试 <code>python analyze.py</code>：看技能复用率和批准门负担的体检报告。</li>
+<li>考虑给 scheduler.py 加第二个任务（比如每周一自动出周报草稿）。</li>
+</ul>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://dioinnet.github.io">Dioinnet</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://dioinnet.github.io/2026/12/01/Personal%20Agent%20%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/">https://dioinnet.github.io/2026/12/01/Personal%20Agent%20%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://dioinnet.github.io" target="_blank">DIOINNET'S WORLD</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/">学习笔记</a><a class="post-meta__tags" href="/tags/Agent/">Agent</a><a class="post-meta__tags" href="/tags/Python/">Python</a></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related full-width" href="/2026/11/28/%E5%85%88%E5%88%AB%E5%8B%BE-%E7%94%A8%E6%88%B7%E5%8D%8F%E8%AE%AE%E9%A3%8E%E9%99%A9%E9%9B%B7%E8%BE%BE/" title="先别勾 · 用户协议风险雷达：勾选&quot;我已阅读并同意&quot;之前，先让它替你把协议读完"><img class="cover" src="/img/qoder-2026-cover.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">先别勾 · 用户协议风险雷达：勾选"我已阅读并同意"之前，先让它替你把协议读完</div></div><div class="info-2"><div class="info-item-1">这是我参加 2026 Qoder 高校创造力大赛（Hack4Good 赛道）的作品，完整作品帖发布在阿里云天池社区。  作品链接：dont-tick-yet-0e7avhvwpiv.qoder.zone（Qoder Sites 部署，公开访问，2026-11-26 上线） 团队：聚焦世界着眼当下（一人队，我） 一句话介绍：在你准备勾选”我已阅读并同意”的那一刻，自动替你把协议读完，给出结论、三条最该看的条款和一件该确认的事  这个作品是什么「先别勾 · 用户协议风险雷达」——任何人，在注册任何一个 App 或网站、面对那份没人读的协议时都可以用。它有两种形态：  站内仿真：首屏还原一个虚构产品的注册页，复现”勾选那一刻”的完整介入流程； 书签小工具：拖进浏览器书签栏，就能在真实注册页上生效——勾上同意框的瞬间自动读完该页挂着的所有协议并开出报告。  给出的结果是短结论优先：一句话结论（可以勾 &#x2F; 先看再勾 &#x2F; 先别勾）+ 三条最该看的条款 + 一件该确认的事；想深挖再展开逐条的”说人话 &#x2F; 为什么要紧 &#x2F; 法条依据 &#x2F; 可以怎么做...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2026/08/31/%E7%90%83%E6%98%9F%E5%8D%A1%E4%BB%B7%E5%80%BC%E5%88%86%E6%9E%90%E7%B3%BB%E7%BB%9F%E5%8E%9F%E7%90%86%E8%A7%A3%E6%9E%90/" title="球星卡价值分析系统原理解析：XGBoost 怎么给一张卡定价"><img class="cover" src="/img/star-card/app_icon.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-08-31</div><div class="info-item-2">球星卡价值分析系统原理解析：XGBoost 怎么给一张卡定价</div></div><div class="info-2"><div class="info-item-1"> Star Card Analyzer 是一个基于 XGBoost 的球星卡定价系统：解析卡片特征（球员 &#x2F; 系列 &#x2F; 折射 &#x2F; 签字 &#x2F; 物料 &#x2F; 评级），结合 eBay 和卡淘（CardHobby）的真实市场数据训练定价模型，通过 Web 界面给出预估价格、置信区间和每个因素对价格的具体贡献。  GitHub 仓库：Dioinnet&#x2F;Star-Card-analyzer 技术栈：Python、XGBoost、SHAP、Streamlit、FastAPI、Playwright 仓库开箱即用：已内置预训练模型和真实成交数据，clone 下来 streamlit run app.py 就能估价  这篇文章讲清楚它的核心问题：一张球星卡的价格是怎么被算出来的。 要解决的问题球星卡定价是个典型的”非标品定价”难题。同样一张 Prizm 银折，新秀和普通球员差几十倍；加上签字、物料、限量编号、评级分数，价格从几美元到几万美元横跨四个数量级。玩家想知道”这张卡值多少”，传统做法是去 eBay &#x2F; 卡淘一张张翻成交记录对比...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/butterfly-icon.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">Dioinnet</div><div class="author-info-description">仰天大笑出门去，我辈岂是蓬蒿人</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">20</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">18</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">7</div></a></div><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/Dioinnet" target="_blank" title="GitHub"><i class="fab fa-github" style="color: #4a4a4a;"></i></a><a class="social-icon" href="https://space.bilibili.com/476603285" target="_blank" title="Bilibili"><i class="fab fa-bilibili" style="color: #FB7299;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#Personal-Agent-%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0"><span class="toc-number">1.</span> <span class="toc-text">Personal Agent 学习笔记</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E8%BF%99%E4%B8%AA%E9%A1%B9%E7%9B%AE%E5%88%B0%E5%BA%95%E6%98%AF%E4%BB%80%E4%B9%88"><span class="toc-number">1.1.</span> <span class="toc-text">一、这个项目到底是什么</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E4%B8%80%E8%BD%AE%E5%AF%B9%E8%AF%9D%E7%9A%84%E5%AE%8C%E6%95%B4%E6%97%85%E7%A8%8B%EF%BC%88-env-%E6%98%AF%E6%80%8E%E4%B9%88%E8%B5%B7%E4%BD%9C%E7%94%A8%E7%9A%84%EF%BC%89"><span class="toc-number">1.2.</span> <span class="toc-text">二、一轮对话的完整旅程（.env 是怎么起作用的）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E5%A4%8D%E7%9B%98%E5%91%98%EF%BC%9A%E6%9C%80%E5%AE%B9%E6%98%93%E8%AF%AF%E8%A7%A3%E7%9A%84%E9%83%A8%E5%88%86"><span class="toc-number">1.3.</span> <span class="toc-text">三、复盘员：最容易误解的部分</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E6%88%91%E7%9A%84%E6%94%B9%E5%8A%A8%E5%8E%86%E7%A8%8B%EF%BC%88%E8%BF%99%E4%B8%AA%E9%A1%B9%E7%9B%AE%E6%98%AF%E6%80%8E%E4%B9%88%E8%A2%AB%E4%B8%80%E7%82%B9%E7%82%B9%E8%B0%83%E6%95%99%E6%88%90%E7%8E%B0%E5%9C%A8%E8%BF%99%E6%A0%B7%E7%9A%84%EF%BC%89"><span class="toc-number">1.4.</span> <span class="toc-text">四、我的改动历程（这个项目是怎么被一点点调教成现在这样的）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E6%8E%A5%E5%85%A5-Qwen-Token-Plan%EF%BC%88%E6%8E%92%E6%8E%89-401-%E5%A4%A7%E5%9D%91%EF%BC%89"><span class="toc-number">1.4.1.</span> <span class="toc-text">1. 接入 Qwen Token Plan（排掉 401 大坑）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E7%BB%99%E5%91%BD%E4%BB%A4%E6%89%B9%E5%87%86%E7%AA%97%E5%8F%A3%E5%8A%A0%E2%80%9D%E4%BA%BA%E8%AF%9D%E8%A7%A3%E9%87%8A%E2%80%9D"><span class="toc-number">1.4.2.</span> <span class="toc-text">2. 给命令批准窗口加”人话解释”</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E7%BB%99-write-file%EF%BC%88%E5%86%99%E6%96%87%E4%BB%B6%EF%BC%89%E5%8A%A0%E5%90%8C%E6%A0%B7%E7%9A%84%E8%A7%A3%E9%87%8A"><span class="toc-number">1.4.3.</span> <span class="toc-text">3. 给 write_file（写文件）加同样的解释</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-%E6%8A%80%E8%83%BD%E5%8E%BB%E9%87%8D%E4%BF%AE%E5%A4%8D"><span class="toc-number">1.4.4.</span> <span class="toc-text">4. 技能去重修复</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-P0%EF%BC%9A%E5%91%BD%E4%BB%A4%E7%99%BD%E5%90%8D%E5%8D%95-%E9%98%B2%E7%BB%95%E8%BF%87%EF%BC%88%E8%87%AA%E6%B5%8B%E6%8A%93%E5%87%BA%E7%9A%84%E7%9C%9F%E5%AE%9E%E6%BC%8F%E6%B4%9E%EF%BC%89"><span class="toc-number">1.4.5.</span> <span class="toc-text">5. P0：命令白名单 + 防绕过（自测抓出的真实漏洞）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-P1%EF%BC%9A%E7%9E%AC%E6%97%B6%E6%95%85%E9%9A%9C%E8%87%AA%E5%8A%A8%E9%87%8D%E8%AF%95"><span class="toc-number">1.4.6.</span> <span class="toc-text">6. P1：瞬时故障自动重试</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-%E5%AE%9A%E6%97%B6%E4%BB%BB%E5%8A%A1-%E6%94%B6%E4%BB%B6%E7%AE%B1%EF%BC%88%E4%BB%8E%E2%80%9D%E8%A2%AB%E5%8A%A8%E9%97%AE%E7%AD%94%E2%80%9D%E5%88%B0%E2%80%9D%E4%B8%BB%E5%8A%A8%E5%B9%B2%E6%B4%BB%E2%80%9D%EF%BC%89"><span class="toc-number">1.4.7.</span> <span class="toc-text">7. 定时任务 + 收件箱（从”被动问答”到”主动干活”）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#8-%E6%96%AD%E7%82%B9%E5%AD%98%E6%A1%A3%EF%BC%88%E5%86%8D%E4%B9%9F%E4%B8%8D%E6%80%95%E5%B4%A9%E6%BA%83%E4%B8%A2%E8%BF%9B%E5%BA%A6%EF%BC%89"><span class="toc-number">1.4.8.</span> <span class="toc-text">8. 断点存档（再也不怕崩溃丢进度）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E6%88%91%E8%AF%BB%E6%87%82%E4%BB%A3%E7%A0%81%E5%90%8E%E8%AE%B0%E4%BD%8F%E7%9A%84%E5%85%B3%E9%94%AE%E6%A6%82%E5%BF%B5"><span class="toc-number">1.5.</span> <span class="toc-text">五、我读懂代码后记住的关键概念</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E3%80%81%E8%AF%BE%E5%A0%82%E9%97%AE%E7%AD%94%E5%AE%9E%E5%BD%95%EF%BC%88%E8%80%81%E5%B8%88%E6%8F%90%E9%97%AE-%E2%86%92-%E6%88%91%E7%9A%84%E5%9B%9E%E7%AD%94-%E2%86%92-%E7%82%B9%E8%AF%84%E4%B8%8E%E7%BA%A0%E9%94%99%EF%BC%89"><span class="toc-number">1.6.</span> <span class="toc-text">六、课堂问答实录（老师提问 → 我的回答 → 点评与纠错）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC-1-%E8%AF%BE%EF%BC%9Amain-py-%E9%98%85%E8%AF%BB%E7%90%86%E8%A7%A3"><span class="toc-number">1.6.1.</span> <span class="toc-text">第 1 课：main.py 阅读理解</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC-2-%E8%AF%BE%EF%BC%9Acore-py-%E4%B8%BB%E5%BE%AA%E7%8E%AF"><span class="toc-number">1.6.2.</span> <span class="toc-text">第 2 课：core.py 主循环</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC-3-%E8%AF%BE%EF%BC%9A%E5%B7%A5%E5%85%B7%E5%BE%AA%E7%8E%AF%E4%B8%A4%E9%97%AE%EF%BC%88%E5%85%A8%E5%AF%B9-%E2%9C%85%EF%BC%89"><span class="toc-number">1.6.3.</span> <span class="toc-text">第 3 课：工具循环两问（全对 ✅）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC-4-%E8%AF%BE%EF%BC%9A%E4%B8%89%E9%81%93%E5%AE%89%E5%85%A8%E9%98%B2%E7%BA%BF%EF%BC%88%E6%9C%89%E7%BA%A0%E9%94%99-%E2%9A%A0%EF%B8%8F%EF%BC%89"><span class="toc-number">1.6.4.</span> <span class="toc-text">第 4 课：三道安全防线（有纠错 ⚠️）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC-5-%E8%AF%BE%EF%BC%9A%E5%A4%8D%E7%9B%98%E5%91%98%E4%B8%A4%E9%97%AE%EF%BC%88%E6%9C%89%E7%BA%A0%E9%94%99-%E2%9A%A0%EF%B8%8F%EF%BC%89"><span class="toc-number">1.6.5.</span> <span class="toc-text">第 5 课：复盘员两问（有纠错 ⚠️）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC-6-%E8%AF%BE%EF%BC%9ACLI-%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%88%E6%88%91%E4%B8%BB%E5%8A%A8%E6%8F%90%E9%97%AE%EF%BC%89"><span class="toc-number">1.6.6.</span> <span class="toc-text">第 6 课：CLI 是什么（我主动提问）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%AF%BE%E4%BB%A3%E8%A1%A8%E6%80%BB%E7%BB%93"><span class="toc-number">1.6.7.</span> <span class="toc-text">课代表总结</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%83%E3%80%81%E7%8E%B0%E7%8A%B6%E5%BF%AB%E7%85%A7"><span class="toc-number">1.7.</span> <span class="toc-text">七、现状快照</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AB%E3%80%81%E4%B8%8B%E4%B8%80%E6%AD%A5%E6%83%B3%E5%81%9A%E7%9A%84"><span class="toc-number">1.8.</span> <span class="toc-text">八、下一步想做的</span></a></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/01/Personal%20Agent%20%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="Personal Agent 学习笔记：1000 行 Python 造一个会自我总结的最小智能体"><img src="/img/liang2.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Personal Agent 学习笔记：1000 行 Python 造一个会自我总结的最小智能体"/></a><div class="content"><a class="title" href="/2026/12/01/Personal%20Agent%20%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="Personal Agent 学习笔记：1000 行 Python 造一个会自我总结的最小智能体">Personal Agent 学习笔记：1000 行 Python 造一个会自我总结的最小智能体</a><time datetime="2026-11-30T16:50:00.000Z" title="发表于 2026-12-01 00:50:00">2026-12-01</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/28/%E5%85%88%E5%88%AB%E5%8B%BE-%E7%94%A8%E6%88%B7%E5%8D%8F%E8%AE%AE%E9%A3%8E%E9%99%A9%E9%9B%B7%E8%BE%BE/" title="先别勾 · 用户协议风险雷达：勾选&quot;我已阅读并同意&quot;之前，先让它替你把协议读完"><img src="/img/qoder-2026-cover.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="先别勾 · 用户协议风险雷达：勾选&quot;我已阅读并同意&quot;之前，先让它替你把协议读完"/></a><div class="content"><a class="title" href="/2026/11/28/%E5%85%88%E5%88%AB%E5%8B%BE-%E7%94%A8%E6%88%B7%E5%8D%8F%E8%AE%AE%E9%A3%8E%E9%99%A9%E9%9B%B7%E8%BE%BE/" title="先别勾 · 用户协议风险雷达：勾选&quot;我已阅读并同意&quot;之前，先让它替你把协议读完">先别勾 · 用户协议风险雷达：勾选&quot;我已阅读并同意&quot;之前，先让它替你把协议读完</a><time datetime="2026-11-28T07:00:00.000Z" title="发表于 2026-11-28 15:00:00">2026-11-28</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/07/2026%E5%B9%B4%E5%BC%BA%E7%BD%91%E6%9D%AFwriteup/" title="2026年强网杯writeup"><img src="/img/20260607161101_1.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="2026年强网杯writeup"/></a><div class="content"><a class="title" href="/2026/11/07/2026%E5%B9%B4%E5%BC%BA%E7%BD%91%E6%9D%AFwriteup/" title="2026年强网杯writeup">2026年强网杯writeup</a><time datetime="2026-11-07T07:04:24.000Z" title="发表于 2026-11-07 15:04:24">2026-11-07</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/10/30/%E6%B7%B1%E5%A4%A7%E7%BE%BD%E6%AF%9B%E7%90%83%E9%A2%84%E7%BA%A6%E5%8A%A9%E6%89%8B%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%E4%B8%8E%E5%8E%9F%E7%90%86%E8%A7%A3%E6%9E%90/" title="深大羽毛球预约助手：开发日志与原理解析"><img src="/img/badminton-icon.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="深大羽毛球预约助手：开发日志与原理解析"/></a><div class="content"><a class="title" href="/2026/10/30/%E6%B7%B1%E5%A4%A7%E7%BE%BD%E6%AF%9B%E7%90%83%E9%A2%84%E7%BA%A6%E5%8A%A9%E6%89%8B%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%E4%B8%8E%E5%8E%9F%E7%90%86%E8%A7%A3%E6%9E%90/" title="深大羽毛球预约助手：开发日志与原理解析">深大羽毛球预约助手：开发日志与原理解析</a><time datetime="2026-10-30T04:00:00.000Z" title="发表于 2026-10-30 12:00:00">2026-10-30</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/08/31/%E7%90%83%E6%98%9F%E5%8D%A1%E4%BB%B7%E5%80%BC%E5%88%86%E6%9E%90%E7%B3%BB%E7%BB%9F%E5%8E%9F%E7%90%86%E8%A7%A3%E6%9E%90/" title="球星卡价值分析系统原理解析：XGBoost 怎么给一张卡定价"><img src="/img/star-card/app_icon.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="球星卡价值分析系统原理解析：XGBoost 怎么给一张卡定价"/></a><div class="content"><a class="title" href="/2026/08/31/%E7%90%83%E6%98%9F%E5%8D%A1%E4%BB%B7%E5%80%BC%E5%88%86%E6%9E%90%E7%B3%BB%E7%BB%9F%E5%8E%9F%E7%90%86%E8%A7%A3%E6%9E%90/" title="球星卡价值分析系统原理解析：XGBoost 怎么给一张卡定价">球星卡价值分析系统原理解析：XGBoost 怎么给一张卡定价</a><time datetime="2026-08-31T04:00:00.000Z" title="发表于 2026-08-31 12:00:00">2026-08-31</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;2025 - 2026 By Dioinnet</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 7.3.0</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.4.0-b2</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><div class="js-pjax"></div><script src="/js/lang-toggle.js"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><span id="loading-status"></span><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="search-wrap"><div id="local-search-input"><div class="local-search-box"><input class="local-search-box--input" placeholder="搜索文章" type="text"/></div></div><hr/><div id="local-search-results"></div><div id="local-search-stats-wrap"></div></div></div><div id="search-mask"></div><script src="/js/search/local-search.js"></script></div></div></body></html>
