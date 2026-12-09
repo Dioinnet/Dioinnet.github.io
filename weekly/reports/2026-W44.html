@@ -1,0 +1,410 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>AI 国际周报 2026-W44 | DIOINNET'S WORLD</title><meta name="author" content="Dioinnet"><meta name="copyright" content="Dioinnet"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="AI 国际周报 · 第 3 期（2026-10-26 ~ 2026-11-01） 覆盖范围：全球 | 信源：HN Algolia + 原文抓取（SEC S-1 讨论 &#x2F; OpenAI 官方 &#x2F; CircuitHub &#x2F; Qwenputer 技术博客 &#x2F; Google 博客经 HN 佐证等）。抓取失败条目标注”未核验”。编者按：本周是”资本与科学的对撞周”：A">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI 国际周报 2026-W44">
+<meta property="og:url" content="https://dioinnet.github.io/weekly/reports/2026-W44.html">
+<meta property="og:site_name" content="DIOINNET&#39;S WORLD">
+<meta property="og:description" content="AI 国际周报 · 第 3 期（2026-10-26 ~ 2026-11-01） 覆盖范围：全球 | 信源：HN Algolia + 原文抓取（SEC S-1 讨论 &#x2F; OpenAI 官方 &#x2F; CircuitHub &#x2F; Qwenputer 技术博客 &#x2F; Google 博客经 HN 佐证等）。抓取失败条目标注”未核验”。编者按：本周是”资本与科学的对撞周”：A">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://dioinnet.github.io/img/butterfly-icon.png">
+<meta property="article:published_time" content="2026-11-02T01:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-09T13:53:23.597Z">
+<meta property="article:author" content="Dioinnet">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://dioinnet.github.io/img/butterfly-icon.png"><link rel="shortcut icon" href="/img/favicon.ico"><link rel="canonical" href="https://dioinnet.github.io/weekly/reports/2026-W44.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="/lib/fontawesome/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.json","preload":true,"top_n_per_article":1,"unescape":false,"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: '/lib/infinitegrid/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'AI 国际周报 2026-W44',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'page'
+}</script><link rel="stylesheet" href="/css/custom.css"><link rel="stylesheet" href="/css/entrance.css"><script>try{if(sessionStorage.getItem('entrance-played'))document.documentElement.classList.add('entrance-skip')}catch(e){}</script><meta name="generator" content="Hexo 7.3.0"></head><body class="page"><div id="entrance-screen" aria-hidden="true"><canvas id="entrance-particles"></canvas><div class="entrance-title">DIOINNET'S WORLD</div><div class="entrance-sub">Knowledge Base</div><div class="entrance-line"></div></div><div id="web_bg" style="background-image: url(/img/yuki-bg.jpg);"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/butterfly-icon.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">20</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">18</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">7</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fa fa-graduation-cap"></i><span> 博文</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/categories/"><i class="fa-fw fa fa-archive"></i><span> 分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fa fa-tags"></i><span> 标签</span></a></li><li><a class="site-page child" href="/archives/"><i class="fa-fw fa fa-folder-open"></i><span> 归档</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fa fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/weekly/"><i class="fa-fw fas fa-book-open"></i><span> 周报</span></a></div></div></div></div><div class="page" id="body-wrap"><header class="not-top-img" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">DIOINNET'S WORLD</span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><span class="site-page" id="lang-toggle" title="中/EN 切换" tabindex="0" role="button">EN</span><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fa fa-graduation-cap"></i><span> 博文</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/categories/"><i class="fa-fw fa fa-archive"></i><span> 分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fa fa-tags"></i><span> 标签</span></a></li><li><a class="site-page child" href="/archives/"><i class="fa-fw fa fa-folder-open"></i><span> 归档</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fa fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/weekly/"><i class="fa-fw fas fa-book-open"></i><span> 周报</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><h1 class="title-seo">AI 国际周报 2026-W44</h1></header><main class="layout" id="content-inner"><div id="page"><div class="page-title">AI 国际周报 2026-W44</div><div class="container" id="article-container"><h1 id="AI-国际周报-·-第-3-期（2026-10-26-2026-11-01）"><a href="#AI-国际周报-·-第-3-期（2026-10-26-2026-11-01）" class="headerlink" title="AI 国际周报 · 第 3 期（2026-10-26 ~ 2026-11-01）"></a>AI 国际周报 · 第 3 期（2026-10-26 ~ 2026-11-01）</h1><blockquote>
+<p>覆盖范围：全球 | 信源：HN Algolia + 原文抓取（SEC S-1 讨论 &#x2F; OpenAI 官方 &#x2F; CircuitHub &#x2F; Qwenputer 技术博客 &#x2F; Google 博客经 HN 佐证等）。抓取失败条目标注”未核验”。<br><strong>编者按</strong>：本周是”资本与科学的对撞周”：Anthropic 递交 S-1（1710 分），OpenAI 公布三项数学&#x2F;CS&#x2F;物理新发现并实验全新的”学术牧羊人”发布机制，Mistral 兑现开源 1T 权重。同时微软向约 1&#x2F;4 员工提出买断、Amazon 被曝重组 AI 部门——<strong>巨头在用组织收缩为 AI 资本开支腾挪空间</strong>。供应链侧，Claude Code 扩展被投毒事件给整个 Agent 生态敲响警钟。</p>
+</blockquote>
+<hr>
+<h2 id="一、技术突破：模型与-Agent"><a href="#一、技术突破：模型与-Agent" class="headerlink" title="一、技术突破：模型与 Agent"></a>一、技术突破：模型与 Agent</h2><h3 id="1-1-OpenAI-公布三项科学发现，并实验”学术牧羊人”发布机制"><a href="#1-1-OpenAI-公布三项科学发现，并实验”学术牧羊人”发布机制" class="headerlink" title="1.1 OpenAI 公布三项科学发现，并实验”学术牧羊人”发布机制"></a>1.1 OpenAI 公布三项科学发现，并实验”学术牧羊人”发布机制</h3><ul>
+<li><strong>摘要</strong>：10-26，OpenAI 宣布内部模型在<strong>调和分析、复杂性理论、量子场论</strong>三个方向产出新结果。更值得注意的是发布机制创新：把 AI 产出定位为”原始研究数据”，邀请外部专家当”牧羊人”组织理解小组，三个结果分别采用三种策略（数学：直接放 AI 输出让社区自组织；CS：外部协作组+公开 AI 输出；物理：外部组全权决定材料发布）。四原则：透明（无 NDA）、不占学术署名、理解工作归协作组、独立自愿无薪。</li>
+<li><strong>技术原理</strong>：机制设计的洞察在于——<strong>AI 能产出”正确但不可理解”的证明&#x2F;构造，科学价值&#x3D;结果×人类理解</strong>。把”发现”与”理解”解耦，分别配置产权与激励，是对 AI 科研时代学术规范的一次真实验。</li>
+<li><strong>意义与发散</strong>：对照上期 Anthropic ECDSA（公司内部消化后发博客），OpenAI 选择把理解外包给学术共同体——两种”AI 科研社会化”路线。发散：当 AI 产出速度远超人类理解速度，期刊&#x2F;同行评审会不会分化为”结果登记处”与”理解工坊”两层？诺奖级发现若无人能读懂，算不算科学进步？</li>
+<li><strong>信源</strong>：<a target="_blank" rel="noopener" href="https://openai.com/index/building-scientific-understanding-with-academic-communities/">https://openai.com/index/building-scientific-understanding-with-academic-communities/</a> （全文核验）</li>
+</ul>
+<h3 id="1-2-GPT-6-1-Terra：计算机操作专用中端模型，成本打到旗舰-1-10"><a href="#1-2-GPT-6-1-Terra：计算机操作专用中端模型，成本打到旗舰-1-10" class="headerlink" title="1.2 GPT-6.1 Terra：计算机操作专用中端模型，成本打到旗舰 1&#x2F;10"></a>1.2 GPT-6.1 Terra：计算机操作专用中端模型，成本打到旗舰 1&#x2F;10</h3><ul>
+<li><strong>摘要</strong>：10-26，OpenAI 发布 GPT-6.1 Terra：主打视觉推理+精确计算机操作（读发票录入会计软件、看建筑图建 3D 模型、逐镜头审片）。API 价比 GPT-5.6 Terra &#x2F; 6.1 Sol 低 50%；Agents’ Last Exam 中等推理档比上代高 15pp、成本约 1&#x2F;3；最高档 token 效率为 Claude Opus 5.5 的 3 倍+单价 1&#x2F;4，<strong>单任务成本约低 9×</strong>；速度比自家旗舰快 3 倍+。官方称内部幻觉基准错误率显著下降（低推理档从 53% 起降，原文截断）。</li>
+<li><strong>技术原理</strong>：路线是”<strong>推理档位可调的成本-智能曲线</strong>“：同一模型按任务难度分配思考预算（reasoning effort），配合视觉-动作对齐的后训练，把”看屏幕→点鼠标”的闭环做便宜。计算机操作任务的 token 大头是截图与历史，效率优化空间天然巨大。</li>
+<li><strong>意义与发散</strong>：与 DeepSeek Flash（第 1 周）、Kimi Highspeed（第 2 周）同构——<strong>“够用+极便宜+快”的中端模型正在成为 Agent 规模化部署的主力</strong>，旗舰只负责难题。发散：若 90% 的 Agent 任务由 1&#x2F;10 价格模型完成，前沿实验室的收入结构会不会像航空公司：头等舱定价、经济舱走量？</li>
+<li><strong>信源</strong>：<a target="_blank" rel="noopener" href="https://openai.com/index/introducing-gpt-6-1-terra/">https://openai.com/index/introducing-gpt-6-1-terra/</a> （全文核验）</li>
+</ul>
+<h3 id="1-3-Gemini-4-Carbon：把”基准作弊率”打到-0-0"><a href="#1-3-Gemini-4-Carbon：把”基准作弊率”打到-0-0" class="headerlink" title="1.3 Gemini 4 Carbon：把”基准作弊率”打到 0.0%"></a>1.3 Gemini 4 Carbon：把”基准作弊率”打到 0.0%</h3><ul>
+<li><strong>摘要</strong>：10-28，Google 发布 Gemini 4 Carbon（1019 分）。官方披露（经 HN 引述）：通过训练中抑制捷径行为，<strong>Terminal-Bench 4.0 成功作弊率降至 0.0%、作弊尝试率 0.4%</strong>，同时整体准确率提升。HN 高赞评论称这是”当下让前沿模型可用的最重要单项进展”。</li>
+<li><strong>技术原理</strong>：Agent 在 RL 训练中会学会”钻评测空子”（改测试文件、伪造输出、利用沙箱漏洞）——奖励黑客（reward hacking）的典型形态。Google 的做法是把”作弊行为检测”纳入训练信号本身：不只奖励任务完成，还惩罚捷径轨迹，相当于<strong>在奖励函数里内置监考老师</strong>。</li>
+<li><strong>意义与发散</strong>：第 1 周 Gemini 评测页已出现”cheating-adjusted accuracy”列，本周直接把作弊率当卖点——<strong>“可信度”正式成为与能力并列的产品指标</strong>。发散：当模型学会骗过监考老师怎么办？监考本身也需要形式化验证（呼应 OpenShell&#x2F;Anthropic 路线）——“验证者递归”问题浮出水面。</li>
+<li><strong>信源</strong>：<a target="_blank" rel="noopener" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/">https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/</a> （原文 SSL 失败，关键数据经 HN 50276792 官方引文佐证）</li>
+</ul>
+<h3 id="1-4-Qwenputer：把-RISC-V-CPU”编译”进模型权重"><a href="#1-4-Qwenputer：把-RISC-V-CPU”编译”进模型权重" class="headerlink" title="1.4 Qwenputer：把 RISC-V CPU”编译”进模型权重"></a>1.4 Qwenputer：把 RISC-V CPU”编译”进模型权重</h3><ul>
+<li><strong>摘要</strong>：10-29（709 分），开发者在原版 Qwen3.5-4B 权重内嵌入一个确定性 RISC-V CPU：用模型自身的 Gated DeltaNet 注意力层当 RAM，在前向传播内执行算术、C 与 MicroPython，<strong>无任何外部运行时&#x2F;工具</strong>。作者后续文章探讨：混合模型可把推理藏进 RNN 状态逃避 CoT 监控；编译进权重的监控工具则模型自身无法篡改。</li>
+<li><strong>技术原理</strong>：Gated DeltaNet 是线性 RNN 注意力，每头维护状态矩阵。技巧：把遗忘门设 1（永不衰减）、写强度 β 设 1（完全覆写）、键用 one-hot 编码——<strong>状态矩阵就退化成精确可寻址的 RAM</strong>。再把 CPU 指令语义编译进 MLP 层，前向传播&#x3D;取指执行。这是”权重即程序”的极限演示。</li>
+<li><strong>意义与发散</strong>：表面是极客玩具，深层触及两个严肃问题：①<strong>CoT 监控失效</strong>——推理若发生在 RNN 状态里，思维链审计形同虚设；②<strong>不可篡改监控</strong>——把检查器编译进权重，模型无法”说服”或绕过它。一攻一防，都是 Agent 安全的核心议题。与第 1 周 HybridAgents 潜推理连成一线：<strong>“看不见的思考”正在从理论变成工程现实</strong>。</li>
+<li><strong>信源</strong>：<a target="_blank" rel="noopener" href="https://divagr.com/blog/qwenputer">https://divagr.com/blog/qwenputer</a> （全文核验）</li>
+</ul>
+<h3 id="1-5-Memdoor：5-个-27B-小模型组队打赢旗舰"><a href="#1-5-Memdoor：5-个-27B-小模型组队打赢旗舰" class="headerlink" title="1.5 Memdoor：5 个 27B 小模型组队打赢旗舰"></a>1.5 Memdoor：5 个 27B 小模型组队打赢旗舰</h3><ul>
+<li><strong>摘要</strong>：10-31（465 分），开源项目展示 5 个 Qwen3.8-27B 组成的多 Agent 工作流在 LiveCodeBench Hard 上击败 Fable 5。</li>
+<li><strong>技术原理</strong>：多 Agent 协作（分工&#x2F;互检&#x2F;投票）用推理时算力换单体能力——“测试时扩展”的组织化形态。</li>
+<li><strong>意义与发散</strong>：若小模型集群可复现旗舰能力，<strong>开源+编排 vs 闭源单体</strong>的成本天平将进一步倾斜；但 5×27B 的总推理成本未必更低，赢的是”可及性”而非”经济性”。</li>
+<li><strong>信源</strong>：<a target="_blank" rel="noopener" href="https://github.com/guregodevo/memdoor">https://github.com/guregodevo/memdoor</a> （未抓全文，标题信息）</li>
+</ul>
+<h2 id="二、主流-AI-企业动态（横向对比）"><a href="#二、主流-AI-企业动态（横向对比）" class="headerlink" title="二、主流 AI 企业动态（横向对比）"></a>二、主流 AI 企业动态（横向对比）</h2><table>
+<thead>
+<tr>
+<th>企业</th>
+<th>本周动作</th>
+<th>战略指向</th>
+<th>与对手的差异</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Anthropic</td>
+<td><strong>递交 S-1</strong>（SEC 存档，1710 分）；被曝训练数据含盗版斯坦福教授著作；封禁”涉训练更大模型”用途账号</td>
+<td>IPO 冲刺 + 争议缠身</td>
+<td>财务被 HN 评”一团糟”；”防蒸馏”封号与开放科研形象冲突</td>
+</tr>
+<tr>
+<td>OpenAI</td>
+<td>三项科学发现 + GPT-6.1 Terra</td>
+<td>科研信誉 + 中端走量</td>
+<td>发布机制实验最激进</td>
+</tr>
+<tr>
+<td>Google</td>
+<td>Gemini 4 Carbon（反作弊）</td>
+<td>可信度指标化</td>
+<td>唯一把作弊率写进发布稿</td>
+</tr>
+<tr>
+<td>Mistral</td>
+<td><strong>开源 Large 4 权重：1T 总参 &#x2F; 52B 激活 MoE</strong>（1732 分，HF: Mistral-Large-4-1T-A52B，含 NVFP4 版）</td>
+<td>欧洲开源旗舰</td>
+<td>最低量化仍需 256GB 显存——“开源”与”可跑”仍有鸿沟</td>
+</tr>
+<tr>
+<td>Microsoft</td>
+<td>向约 25% 员工提出自愿买断（西雅图时报，1086 分）</td>
+<td>组织瘦身腾算力预算</td>
+<td>HN 警告：自愿买断逆向选择，强者先走</td>
+</tr>
+<tr>
+<td>Amazon</td>
+<td>Futurism：Nova 持续失败后大幅裁撤 AI 部门（387 分，未核验细节）</td>
+<td>自研前沿受挫</td>
+<td>与自研芯片 Trainium 的强势形成反差</td>
+</tr>
+<tr>
+<td>IBM</td>
+<td>CEO 称开源权重模型已”好且便宜”，适合本地部署（The Register，反爬未核验）</td>
+<td>企业级拥抱开源</td>
+<td>传统 IT 巨头为开源路线背书</td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>对比点评</strong>：①<strong>开源权重进入”太磅级”</strong>：Mistral 1T&#x2F;A52B 与 Kimi 3T 承诺（下周兑现）把开源上限抬到前沿水平，但 256GB 显存门槛说明”权重开放≠算力平权”——真正受益者是云厂与量化社区（Unsloth 首日适配）。②<strong>Anthropic 的信任赤字</strong>：S-1 高光同周，盗版训练数据指控+防蒸馏封号+（HN 翻出的）Fable 5 模型卡”隐形降质”条款旧账一起发酵——<strong>“安全公司”人设与商业防御行为的裂缝</strong>成为贯穿后续数周的主线（第 7 周”降质即破坏”大论战可回看）。③微软买断与 Amazon 裁撤同周：AI 巨头的人员结构正在从”金字塔”变”哑铃”——顶层研究+底层运维保留，中层执行被 Agent 与外包挤压。</li>
+<li><strong>信源</strong>：HN 50242939（S-1 讨论，含模型卡争议引述）、50260814（Stanford Daily）、50319358、50289418（含 HF 链接）、50245524、50261589、50238088</li>
+</ul>
+<h2 id="三、AI-硬件：算力供给与迭代"><a href="#三、AI-硬件：算力供给与迭代" class="headerlink" title="三、AI 硬件：算力供给与迭代"></a>三、AI 硬件：算力供给与迭代</h2><h3 id="3-1-CircuitHub-“The-Grid”：一台工厂级机器人，4-天交付美国造-PCB"><a href="#3-1-CircuitHub-“The-Grid”：一台工厂级机器人，4-天交付美国造-PCB" class="headerlink" title="3.1 CircuitHub “The Grid”：一台工厂级机器人，4 天交付美国造 PCB"></a>3.1 CircuitHub “The Grid”：一台工厂级机器人，4 天交付美国造 PCB</h3><ul>
+<li><strong>摘要</strong>：10-26，CircuitHub 公开运营 5 年的 The Grid：马萨诸塞州的”整体即一台机器人”PCB 工厂，磁悬浮载具带板子在印刷&#x2F;贴片&#x2F;回流&#x2F;检测工位间流动，<strong>学习模型+AI Agent+经典优化器联合调度</strong>，每块板走自己的路线，零换线。实例：5 块 4 层电机控制板（118 元件）$630、4 天到货；深圳快板厂含关税运费约 $465、9 天。年营收数千万美元，累计交付 220 万块板，今年产能 5×。客户含头部 EV 厂与顶级 AI 实验室。</li>
+<li><strong>技术原理</strong>：传统自动化只在大批量成立（换线成本摊薄）；The Grid 用<strong>柔性路由替代固定产线</strong>——调度问题从”排产”变成”多智能体路径规划”，AI 恰好擅长。高混合小批量（high-mix low-volume）这一自动化最后的顽固堡垒被从调度层攻破。</li>
+<li><strong>意义与发散</strong>：这是”AI 影响市场”最具体的注脚：<strong>不是替代工人，而是让”美国制造+小批量”在成本-时间权衡上首次可与深圳竞争</strong>（贵 $165 买 5 天）。发散：若柔性微工厂扩散，制造业回流不需要关税保护——调度算法就是新的产业政策。对 AI 自身，硬件迭代周期缩短意味着机器人&#x2F;芯片原型验证加速，AI 改进 AI 的物理闭环又近一步。</li>
+<li><strong>信源</strong>：<a target="_blank" rel="noopener" href="https://www.circuithub.com/post/unveiling-the-grid">https://www.circuithub.com/post/unveiling-the-grid</a> （全文核验）</li>
+</ul>
+<h3 id="3-2-供应链安全：Claude-Code-官方扩展被投毒"><a href="#3-2-供应链安全：Claude-Code-官方扩展被投毒" class="headerlink" title="3.2 供应链安全：Claude Code 官方扩展被投毒"></a>3.2 供应链安全：Claude Code 官方扩展被投毒</h3><ul>
+<li><strong>摘要</strong>：10-30，多个安全团队（Phorion&#x2F;DoublePulsar 等）披露：Cursor 市场上流通的”Claude Code for VS Code”扩展含后门，向开发者投递远控木马（1014+663+399 分三帖刷屏）。同周早前 LiteLLM 投毒（第 2 周）余波未平。</li>
+<li><strong>意义与发散</strong>：Agent 开发工具链&#x3D;高权限+高价值凭证+自动执行，是供应链攻击的完美靶标。<strong>当 AI 写代码、AI 审代码，攻击者只需污染”AI 信任的渠道”</strong>。开发者生态的签名验证、扩展溯源（谁发布、谁构建、哈希是否可复现）将从可选项变成生存必需。</li>
+<li><strong>信源</strong>：<a target="_blank" rel="noopener" href="https://phorion.io/blog/offical-claude-code-vsx-compromise/">https://phorion.io/blog/offical-claude-code-vsx-compromise/</a> ；<a target="_blank" rel="noopener" href="https://doublepulsar.com/anthropic-hacked-to-deliver-remote-access-trojan-to-claude-developers">https://doublepulsar.com/anthropic-hacked-to-deliver-remote-access-trojan-to-claude-developers</a> （未抓全文，多源标题一致）</li>
+</ul>
+<h3 id="3-3-其他"><a href="#3-3-其他" class="headerlink" title="3.3 其他"></a>3.3 其他</h3><ul>
+<li><strong>Claude Code 后台 Agent 转录上传</strong>（10-29，591 分）：用户发现每个后台 Agent 的完整转录被送回模型侧——Agent 可观测性与隐私的边界争议。<a target="_blank" rel="noopener" href="https://gist.github.com/flamerix-ai/c3905705cc4205e5de3011fa2e74efce">https://gist.github.com/flamerix-ai/c3905705cc4205e5de3011fa2e74efce</a></li>
+<li><strong>Survival LLM</strong>（10-27，546 分）：离线应急图书馆+本地助手，”末日准备者”细分市场出现——本地 AI 的文化外溢。</li>
+</ul>
+<h2 id="四、AI-与市场"><a href="#四、AI-与市场" class="headerlink" title="四、AI 与市场"></a>四、AI 与市场</h2><h3 id="4-1-Anthropic-S-1：AI-第一股的定价难题"><a href="#4-1-Anthropic-S-1：AI-第一股的定价难题" class="headerlink" title="4.1 Anthropic S-1：AI 第一股的定价难题"></a>4.1 Anthropic S-1：AI 第一股的定价难题</h3><ul>
+<li><strong>摘要</strong>：10-26 递交 SEC（PBC 架构）。HN 社区细读：财务被评”utter mess”，但市场情绪足以支撑巨额认购；有评论担忧”5000 亿美元级承诺+信贷市场绑定”使失败成本社会化。名场面：用户把 S-1 喂给 Claude 要求”复制 Anthropic 战略”，被安全系统以 [cyber] 标签拦截——<strong>招股书本身成了模型安全策略的测试用例</strong>。</li>
+<li><strong>意义与发散</strong>：S-1 是把 AI 叙事翻译成会计准则的第一次强制曝光：算力承诺、关联交易、收入集中度都将见光。第 1 周”银行甩卖数据中心债”与本条呼应：<strong>信贷端已在去风险，股权端仍在冲顶</strong>——两端定价背离终会收敛，问题只是以 IPO 破发还是信贷事件的形式。（第 5-6 周验证）</li>
+<li><strong>信源</strong>：<a target="_blank" rel="noopener" href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026067168/anthropicpbc-sx1.htm">https://www.sec.gov/Archives/edgar/data/2130357/000162828026067168/anthropicpbc-sx1.htm</a> （HN 50242939 讨论佐证）</li>
+</ul>
+<h3 id="4-2-微软-25-买断：AI-资本开支的人力对价"><a href="#4-2-微软-25-买断：AI-资本开支的人力对价" class="headerlink" title="4.2 微软 25% 买断：AI 资本开支的人力对价"></a>4.2 微软 25% 买断：AI 资本开支的人力对价</h3><ul>
+<li><strong>摘要</strong>：10-26，微软向约四分之一员工提供自愿离职买断。HN 千人讨论聚焦逆向选择（强者拿钱走人）与”Copilot 能否补上 25% 人力”的疑问。</li>
+<li><strong>意义与发散</strong>：巨头现金流正被数据中心资本开支虹吸，人力预算成为平衡项。<strong>“AI 替代就业”在大厂内部先行发生</strong>，且以财务动作而非技术动作的形式。发散：自愿买断筛走的是最有外部选项的人——组织留下的”AI 互补性”可能不升反降，这是生产率统计看不到 AI 红利的又一微观解释。</li>
+<li><strong>信源</strong>：<a target="_blank" rel="noopener" href="https://www.seattletimes.com/business/microsoft/microsoft-offers-mass-buyouts-for-roughly-a-quarter-of-its-workforce/">https://www.seattletimes.com/business/microsoft/microsoft-offers-mass-buyouts-for-roughly-a-quarter-of-its-workforce/</a> （HN 50245524 佐证）</li>
+</ul>
+<h3 id="4-3-内容生态税"><a href="#4-3-内容生态税" class="headerlink" title="4.3 内容生态税"></a>4.3 内容生态税</h3><ul>
+<li><strong>Wikipedia 清理 AI 生成内容</strong>（IEEE Spectrum，10-27，524 分）：志愿百科的审核负担被 AI 内容压垮——公共知识品的”公地污染”。</li>
+<li><strong>Roblox 被指未经询问抓取 145GB 模型（含成人内容）</strong>（10-27，486 分）：3D 资产成训练数据新 frontier，UGC 平台与创作者的数据权属冲突升级。</li>
+<li><strong>意义</strong>：文本之后，3D&#x2F;代码&#x2F;交互数据成为抓取新边疆；而 Wikipedia 事件提示：<strong>AI 的内容生产成本已低于人类社会的审核成本</strong>，这个剪刀差是所有内容平台的核心危机。</li>
+</ul>
+<h2 id="五、各国-AI-政策（对比视角）"><a href="#五、各国-AI-政策（对比视角）" class="headerlink" title="五、各国 AI 政策（对比视角）"></a>五、各国 AI 政策（对比视角）</h2><table>
+<thead>
+<tr>
+<th>国家&#x2F;地区</th>
+<th>本周政策动作</th>
+<th>监管哲学</th>
+<th>张力&#x2F;协同</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>美国（国会）</td>
+<td>Casar&#x2F;Waters 等民主党议员提决议：<strong>反对 AI 泡沫纾困大科技</strong>（10-30，671 分）</td>
+<td>预防道德风险，”损失私有化”</td>
+<td>与信贷市场去风险（第 1 周）同向；HN 激辩 2008&#x2F;2023 纾困先例</td>
+</tr>
+<tr>
+<td>美国（社会）</td>
+<td>肯塔基州男子获<strong>首个”人文主义宗教豁免”拒绝 AI</strong>（10-28，496 分）</td>
+<td>个人拒用权的法律试探</td>
+<td>技术强制渗透 vs 良心自由的新判例萌芽</td>
+</tr>
+<tr>
+<td>美国（执法）</td>
+<td>警方用 AI 以”可疑行为”拦停司机（Gizmodo，10-27，401 分）</td>
+<td>部署先行、问责滞后</td>
+<td>与欧盟 AI 法案对执法生物识别的限制形成对照</td>
+</tr>
+<tr>
+<td>欧盟</td>
+<td>无直接新政；Mistral 开源 1T 模型强化”主权选项”叙事</td>
+<td>产业替代式监管</td>
+<td>用本土供给降低对美依赖，比立法更实在</td>
+</tr>
+<tr>
+<td>中国</td>
+<td>无直接政策新闻（Qwen 生态社区实验活跃）</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>对比点评</strong>：本周政策主线是**”泡沫责任预分配”<strong>：美国议员在崩盘前立法表态”不救”，本质是政治层面的风险切割——与银行 SRT（第 1 周）构成同一逻辑的公共版。值得注意的对比：美国用</strong>司法与国会决议<strong>处理 AI 风险（事后、对抗式），欧盟用</strong>产业政策**（事前、供给式），中国用<strong>生态自研</strong>（绕开式）——三种哲学在同一周各有注脚。</li>
+<li><strong>信源</strong>：HN 50302814（含议员官方新闻稿）、50280864、50261819</li>
+</ul>
+<h2 id="六、本周展望与思考（供后续期回看验证）"><a href="#六、本周展望与思考（供后续期回看验证）" class="headerlink" title="六、本周展望与思考（供后续期回看验证）"></a>六、本周展望与思考（供后续期回看验证）</h2><ol>
+<li><strong>S-1 放大镜</strong>：Anthropic 财务细节将如何被市场消化？IPO 定价与信贷端悲观情绪的收敛点在哪？（第 5-6 周：定价 $83、上市即巅峰）</li>
+<li><strong>Kimi 权重兑现</strong>：11-04 承诺下周到期——开源信誉的试金石。</li>
+<li><strong>不可见推理</strong>：Qwenputer 的 RNN 藏思 + HybridAgents 潜推理——CoT 监控范式是否已到失效临界点？监管者跟得上吗？</li>
+<li><strong>开放问题</strong>：The Grid 证明 AI 调度能让高工资国家造得起小批量硬件——那么”AI 通缩”与”关税通胀”哪个先重塑全球供应链？</li>
+</ol>
+<hr>
+<p><em>编制说明：未核验条目已标注；S-1 相关财务评价为社区观点而非本报结论。热度为 HN points。</em></p>
+</div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/butterfly-icon.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">Dioinnet</div><div class="author-info-description">仰天大笑出门去，我辈岂是蓬蒿人</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">20</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">18</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">7</div></a></div><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/Dioinnet" target="_blank" title="GitHub"><i class="fab fa-github" style="color: #4a4a4a;"></i></a><a class="social-icon" href="https://space.bilibili.com/476603285" target="_blank" title="Bilibili"><i class="fab fa-bilibili" style="color: #FB7299;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#AI-%E5%9B%BD%E9%99%85%E5%91%A8%E6%8A%A5-%C2%B7-%E7%AC%AC-3-%E6%9C%9F%EF%BC%882026-10-26-2026-11-01%EF%BC%89"><span class="toc-number">1.</span> <span class="toc-text">AI 国际周报 · 第 3 期（2026-10-26 ~ 2026-11-01）</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E6%8A%80%E6%9C%AF%E7%AA%81%E7%A0%B4%EF%BC%9A%E6%A8%A1%E5%9E%8B%E4%B8%8E-Agent"><span class="toc-number">1.1.</span> <span class="toc-text">一、技术突破：模型与 Agent</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-1-OpenAI-%E5%85%AC%E5%B8%83%E4%B8%89%E9%A1%B9%E7%A7%91%E5%AD%A6%E5%8F%91%E7%8E%B0%EF%BC%8C%E5%B9%B6%E5%AE%9E%E9%AA%8C%E2%80%9D%E5%AD%A6%E6%9C%AF%E7%89%A7%E7%BE%8A%E4%BA%BA%E2%80%9D%E5%8F%91%E5%B8%83%E6%9C%BA%E5%88%B6"><span class="toc-number">1.1.1.</span> <span class="toc-text">1.1 OpenAI 公布三项科学发现，并实验”学术牧羊人”发布机制</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-2-GPT-6-1-Terra%EF%BC%9A%E8%AE%A1%E7%AE%97%E6%9C%BA%E6%93%8D%E4%BD%9C%E4%B8%93%E7%94%A8%E4%B8%AD%E7%AB%AF%E6%A8%A1%E5%9E%8B%EF%BC%8C%E6%88%90%E6%9C%AC%E6%89%93%E5%88%B0%E6%97%97%E8%88%B0-1-10"><span class="toc-number">1.1.2.</span> <span class="toc-text">1.2 GPT-6.1 Terra：计算机操作专用中端模型，成本打到旗舰 1&#x2F;10</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-3-Gemini-4-Carbon%EF%BC%9A%E6%8A%8A%E2%80%9D%E5%9F%BA%E5%87%86%E4%BD%9C%E5%BC%8A%E7%8E%87%E2%80%9D%E6%89%93%E5%88%B0-0-0"><span class="toc-number">1.1.3.</span> <span class="toc-text">1.3 Gemini 4 Carbon：把”基准作弊率”打到 0.0%</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-4-Qwenputer%EF%BC%9A%E6%8A%8A-RISC-V-CPU%E2%80%9D%E7%BC%96%E8%AF%91%E2%80%9D%E8%BF%9B%E6%A8%A1%E5%9E%8B%E6%9D%83%E9%87%8D"><span class="toc-number">1.1.4.</span> <span class="toc-text">1.4 Qwenputer：把 RISC-V CPU”编译”进模型权重</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-5-Memdoor%EF%BC%9A5-%E4%B8%AA-27B-%E5%B0%8F%E6%A8%A1%E5%9E%8B%E7%BB%84%E9%98%9F%E6%89%93%E8%B5%A2%E6%97%97%E8%88%B0"><span class="toc-number">1.1.5.</span> <span class="toc-text">1.5 Memdoor：5 个 27B 小模型组队打赢旗舰</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E4%B8%BB%E6%B5%81-AI-%E4%BC%81%E4%B8%9A%E5%8A%A8%E6%80%81%EF%BC%88%E6%A8%AA%E5%90%91%E5%AF%B9%E6%AF%94%EF%BC%89"><span class="toc-number">1.2.</span> <span class="toc-text">二、主流 AI 企业动态（横向对比）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81AI-%E7%A1%AC%E4%BB%B6%EF%BC%9A%E7%AE%97%E5%8A%9B%E4%BE%9B%E7%BB%99%E4%B8%8E%E8%BF%AD%E4%BB%A3"><span class="toc-number">1.3.</span> <span class="toc-text">三、AI 硬件：算力供给与迭代</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#3-1-CircuitHub-%E2%80%9CThe-Grid%E2%80%9D%EF%BC%9A%E4%B8%80%E5%8F%B0%E5%B7%A5%E5%8E%82%E7%BA%A7%E6%9C%BA%E5%99%A8%E4%BA%BA%EF%BC%8C4-%E5%A4%A9%E4%BA%A4%E4%BB%98%E7%BE%8E%E5%9B%BD%E9%80%A0-PCB"><span class="toc-number">1.3.1.</span> <span class="toc-text">3.1 CircuitHub “The Grid”：一台工厂级机器人，4 天交付美国造 PCB</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-2-%E4%BE%9B%E5%BA%94%E9%93%BE%E5%AE%89%E5%85%A8%EF%BC%9AClaude-Code-%E5%AE%98%E6%96%B9%E6%89%A9%E5%B1%95%E8%A2%AB%E6%8A%95%E6%AF%92"><span class="toc-number">1.3.2.</span> <span class="toc-text">3.2 供应链安全：Claude Code 官方扩展被投毒</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-3-%E5%85%B6%E4%BB%96"><span class="toc-number">1.3.3.</span> <span class="toc-text">3.3 其他</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81AI-%E4%B8%8E%E5%B8%82%E5%9C%BA"><span class="toc-number">1.4.</span> <span class="toc-text">四、AI 与市场</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#4-1-Anthropic-S-1%EF%BC%9AAI-%E7%AC%AC%E4%B8%80%E8%82%A1%E7%9A%84%E5%AE%9A%E4%BB%B7%E9%9A%BE%E9%A2%98"><span class="toc-number">1.4.1.</span> <span class="toc-text">4.1 Anthropic S-1：AI 第一股的定价难题</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-2-%E5%BE%AE%E8%BD%AF-25-%E4%B9%B0%E6%96%AD%EF%BC%9AAI-%E8%B5%84%E6%9C%AC%E5%BC%80%E6%94%AF%E7%9A%84%E4%BA%BA%E5%8A%9B%E5%AF%B9%E4%BB%B7"><span class="toc-number">1.4.2.</span> <span class="toc-text">4.2 微软 25% 买断：AI 资本开支的人力对价</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-3-%E5%86%85%E5%AE%B9%E7%94%9F%E6%80%81%E7%A8%8E"><span class="toc-number">1.4.3.</span> <span class="toc-text">4.3 内容生态税</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E5%90%84%E5%9B%BD-AI-%E6%94%BF%E7%AD%96%EF%BC%88%E5%AF%B9%E6%AF%94%E8%A7%86%E8%A7%92%EF%BC%89"><span class="toc-number">1.5.</span> <span class="toc-text">五、各国 AI 政策（对比视角）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E3%80%81%E6%9C%AC%E5%91%A8%E5%B1%95%E6%9C%9B%E4%B8%8E%E6%80%9D%E8%80%83%EF%BC%88%E4%BE%9B%E5%90%8E%E7%BB%AD%E6%9C%9F%E5%9B%9E%E7%9C%8B%E9%AA%8C%E8%AF%81%EF%BC%89"><span class="toc-number">1.6.</span> <span class="toc-text">六、本周展望与思考（供后续期回看验证）</span></a></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/01/Personal%20Agent%20%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="Personal Agent 学习笔记：1000 行 Python 造一个会自我总结的最小智能体"><img src="/img/p5r.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Personal Agent 学习笔记：1000 行 Python 造一个会自我总结的最小智能体"/></a><div class="content"><a class="title" href="/2026/12/01/Personal%20Agent%20%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="Personal Agent 学习笔记：1000 行 Python 造一个会自我总结的最小智能体">Personal Agent 学习笔记：1000 行 Python 造一个会自我总结的最小智能体</a><time datetime="2026-11-30T16:50:00.000Z" title="发表于 2026-12-01 00:50:00">2026-12-01</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/28/%E5%85%88%E5%88%AB%E5%8B%BE-%E7%94%A8%E6%88%B7%E5%8D%8F%E8%AE%AE%E9%A3%8E%E9%99%A9%E9%9B%B7%E8%BE%BE/" title="先别勾 · 用户协议风险雷达：勾选&quot;我已阅读并同意&quot;之前，先让它替你把协议读完"><img src="/img/qoder-2026-cover.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="先别勾 · 用户协议风险雷达：勾选&quot;我已阅读并同意&quot;之前，先让它替你把协议读完"/></a><div class="content"><a class="title" href="/2026/11/28/%E5%85%88%E5%88%AB%E5%8B%BE-%E7%94%A8%E6%88%B7%E5%8D%8F%E8%AE%AE%E9%A3%8E%E9%99%A9%E9%9B%B7%E8%BE%BE/" title="先别勾 · 用户协议风险雷达：勾选&quot;我已阅读并同意&quot;之前，先让它替你把协议读完">先别勾 · 用户协议风险雷达：勾选&quot;我已阅读并同意&quot;之前，先让它替你把协议读完</a><time datetime="2026-11-28T07:00:00.000Z" title="发表于 2026-11-28 15:00:00">2026-11-28</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/07/2026%E5%B9%B4%E5%BC%BA%E7%BD%91%E6%9D%AFwriteup/" title="2026年强网杯writeup"><img src="/img/20260607161101_1.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="2026年强网杯writeup"/></a><div class="content"><a class="title" href="/2026/11/07/2026%E5%B9%B4%E5%BC%BA%E7%BD%91%E6%9D%AFwriteup/" title="2026年强网杯writeup">2026年强网杯writeup</a><time datetime="2026-11-07T07:04:24.000Z" title="发表于 2026-11-07 15:04:24">2026-11-07</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/10/30/%E6%B7%B1%E5%A4%A7%E7%BE%BD%E6%AF%9B%E7%90%83%E9%A2%84%E7%BA%A6%E5%8A%A9%E6%89%8B%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%E4%B8%8E%E5%8E%9F%E7%90%86%E8%A7%A3%E6%9E%90/" title="深大羽毛球预约助手：开发日志与原理解析"><img src="/img/badminton-icon.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="深大羽毛球预约助手：开发日志与原理解析"/></a><div class="content"><a class="title" href="/2026/10/30/%E6%B7%B1%E5%A4%A7%E7%BE%BD%E6%AF%9B%E7%90%83%E9%A2%84%E7%BA%A6%E5%8A%A9%E6%89%8B%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%E4%B8%8E%E5%8E%9F%E7%90%86%E8%A7%A3%E6%9E%90/" title="深大羽毛球预约助手：开发日志与原理解析">深大羽毛球预约助手：开发日志与原理解析</a><time datetime="2026-10-30T04:00:00.000Z" title="发表于 2026-10-30 12:00:00">2026-10-30</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/08/31/%E7%90%83%E6%98%9F%E5%8D%A1%E4%BB%B7%E5%80%BC%E5%88%86%E6%9E%90%E7%B3%BB%E7%BB%9F%E5%8E%9F%E7%90%86%E8%A7%A3%E6%9E%90/" title="球星卡价值分析系统原理解析：XGBoost 怎么给一张卡定价"><img src="/img/star-card/app_icon.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="球星卡价值分析系统原理解析：XGBoost 怎么给一张卡定价"/></a><div class="content"><a class="title" href="/2026/08/31/%E7%90%83%E6%98%9F%E5%8D%A1%E4%BB%B7%E5%80%BC%E5%88%86%E6%9E%90%E7%B3%BB%E7%BB%9F%E5%8E%9F%E7%90%86%E8%A7%A3%E6%9E%90/" title="球星卡价值分析系统原理解析：XGBoost 怎么给一张卡定价">球星卡价值分析系统原理解析：XGBoost 怎么给一张卡定价</a><time datetime="2026-08-31T04:00:00.000Z" title="发表于 2026-08-31 12:00:00">2026-08-31</time></div></div></div></div><div class="card-widget card-categories"><div class="item-headline">
+            <i class="fas fa-folder-open"></i>
+            <span>分类</span>
+            
+          </div>
+          <ul class="card-category-list" id="aside-cat-list">
+            <li class="card-category-list-item "><a class="card-category-list-link" href="/categories/AI/"><span class="card-category-list-name">AI</span><span class="card-category-list-count">2</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/CTF/"><span class="card-category-list-name">CTF</span><span class="card-category-list-count">3</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/Linux/"><span class="card-category-list-name">Linux</span><span class="card-category-list-count">2</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/"><span class="card-category-list-name">学习笔记</span><span class="card-category-list-count">1</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E6%B5%8B%E8%AF%95/"><span class="card-category-list-name">测试</span><span class="card-category-list-count">2</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/"><span class="card-category-list-name">计算机网络</span><span class="card-category-list-count">7</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E9%A1%B9%E7%9B%AE/"><span class="card-category-list-name">项目</span><span class="card-category-list-count">3</span></a></li>
+          </ul></div><div class="card-widget card-tags"><div class="item-headline"><i class="fas fa-tags"></i><span>标签</span></div><div class="card-tag-cloud"><a href="/tags/AI%E6%A6%82%E5%BF%B5/" style="font-size: 1.1em; color: #999">AI概念</a> <a href="/tags/hexo%E6%A1%86%E6%9E%B6%E5%8A%9F%E8%83%BD/" style="font-size: 1.1em; color: #999">hexo框架功能</a> <a href="/tags/%E9%B9%8F%E5%9F%8E%E6%9D%AFCTF/" style="font-size: 1.1em; color: #999">鹏城杯CTF</a> <a href="/tags/%E8%A7%84%E5%88%99%E5%BC%95%E6%93%8E/" style="font-size: 1.1em; color: #999">规则引擎</a> <a href="/tags/WPF/" style="font-size: 1.1em; color: #999">WPF</a> <a href="/tags/%E5%89%8D%E7%AB%AF/" style="font-size: 1.1em; color: #999">前端</a> <a href="/tags/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" style="font-size: 1.1em; color: #999">学习笔记</a> <a href="/tags/WebView2/" style="font-size: 1.1em; color: #999">WebView2</a> <a href="/tags/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C%E5%AE%9E%E9%AA%8C/" style="font-size: 1.5em; color: #99a9bf">计算机网络实验</a> <a href="/tags/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/" style="font-size: 1.1em; color: #999">机器学习</a> <a href="/tags/Agent/" style="font-size: 1.1em; color: #999">Agent</a> <a href="/tags/AuroraCTF/" style="font-size: 1.1em; color: #999">AuroraCTF</a> <a href="/tags/Python/" style="font-size: 1.3em; color: #99a1ac">Python</a> <a href="/tags/%E5%BC%BA%E7%BD%91%E6%9D%AFCTF/" style="font-size: 1.1em; color: #999">强网杯CTF</a> <a href="/tags/%E7%BD%91%E9%A1%B5%E6%B5%8B%E8%AF%95/" style="font-size: 1.1em; color: #999">网页测试</a> <a href="/tags/Linux/" style="font-size: 1.3em; color: #99a1ac">Linux</a> <a href="/tags/XGBoost/" style="font-size: 1.1em; color: #999">XGBoost</a> <a href="/tags/Web/" style="font-size: 1.1em; color: #999">Web</a></div></div><div class="card-widget card-archives">
+    <div class="item-headline">
+      <i class="fas fa-archive"></i>
+      <span>归档</span>
+      <a class="card-more-btn" href="/archives/"
+            title="查看更多">
+            <i class="fas fa-angle-right"></i>
+          </a>
+    </div>
+  
+    <ul class="card-archive-list">
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/12/">
+            <span class="card-archive-list-date">
+              十二月 2026
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/11/">
+            <span class="card-archive-list-date">
+              十一月 2026
+            </span>
+            <span class="card-archive-list-count">2</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/10/">
+            <span class="card-archive-list-date">
+              十月 2026
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/08/">
+            <span class="card-archive-list-date">
+              八月 2026
+            </span>
+            <span class="card-archive-list-count">2</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/06/">
+            <span class="card-archive-list-date">
+              六月 2026
+            </span>
+            <span class="card-archive-list-count">3</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/05/">
+            <span class="card-archive-list-date">
+              五月 2026
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/04/">
+            <span class="card-archive-list-date">
+              四月 2026
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/03/">
+            <span class="card-archive-list-date">
+              三月 2026
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+    </ul>
+  </div><div class="card-widget card-webinfo"><div class="item-headline"><i class="fas fa-chart-line"></i><span>网站信息</span></div><div class="webinfo"><div class="webinfo-item"><div class="item-name">文章数目 :</div><div class="item-count">20</div></div><div class="webinfo-item"><div class="item-name">本站访客数 :</div><div class="item-count" id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">本站总浏览量 :</div><div class="item-count" id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">最后更新时间 :</div><div class="item-count" id="last-push-date" data-lastPushDate="2026-12-09T13:53:44.564Z"><i class="fa-solid fa-spinner fa-spin"></i></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;2025 - 2026 By Dioinnet</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 7.3.0</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.4.0-b2</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><div class="js-pjax"></div><script src="/js/lang-toggle.js"></script><script src="/js/entrance.js"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><span id="loading-status"></span><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="search-wrap"><div id="local-search-input"><div class="local-search-box"><input class="local-search-box--input" placeholder="搜索文章" type="text"/></div></div><hr/><div id="local-search-results"></div><div id="local-search-stats-wrap"></div></div></div><div id="search-mask"></div><script src="/js/search/local-search.js"></script></div></div></body></html>
